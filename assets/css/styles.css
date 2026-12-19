@@ -1355,10 +1355,12 @@ main > section, .hero { overflow-x: clip; }
 .exp__lead, .band__text p { font-size: 1.02rem; line-height: 1.55; }
 
 /* ===== v32 · Portada en teléfono y tableta: logo un poco más chico y sin la calificación =====
-   El logo se reduce con una escala uniforme (no se deforma) y la calificación se oculta
+   El logo se encoge 4% solo de altura (v33) y la calificación se oculta
    conservando su espacio, para que los botones queden exactamente donde estaban. */
 @media (max-width: 1023.98px) {
-  .hero__logo { transform: scale(.92); }
+  /* v33: solo altura, 4% (el ancho queda igual) */
+  .hero__mark img { transform: scaleY(.96); transform-origin: 50% 100%; }
+  .hero__name img { transform: scaleY(.96); transform-origin: 50% 0; }
   .hero .rating { visibility: hidden; }
 }
 /* Logo e íconos bajan un poco para repartir el espacio que dejó la calificación (los botones no se mueven) */
