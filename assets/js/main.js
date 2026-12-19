@@ -12,7 +12,11 @@
   var T = {
     es: {
       'skip': 'Saltar al menú',
-      'nav.menu': 'Menú', 'nav.visit': 'Visítenos',
+      'nav.menu': 'Menú', 'nav.visit': 'Dirección',
+      'drawer.open': 'Abrir menú', 'drawer.close': 'Cerrar menú', 'drawer.aria': 'Menú principal', 'drawer.home': 'Inicio',
+      'lb.aria': 'Galería de fotos', 'lb.close': 'Cerrar', 'lb.prev': 'Foto anterior', 'lb.next': 'Foto siguiente', 'lb.photo': 'Ver foto {n} de {t}',
+      'menu.sub': 'Quitar uno', 'rev.starsAria': '4.8 de 5 estrellas', 'rev.aria': 'Opiniones de clientes', 'rev.google': 'Reseña en Google',
+      'hours.svtime': 'Hora de El Salvador: {t}',
       'lang.aria': 'Cambiar idioma a inglés',
       'hero.tag': 'Ven, crea y disfruta',
       'hero.line': 'Un cafecito bien hecho y un rincón tranquilo para quedarse, en pleno Paseo El Carmen.',
@@ -34,9 +38,9 @@
       'rev.src': 'Calificación en Google',
       'rev.body': 'Una calificación así se gana taza por taza. Lea las opiniones completas, tal como las escribieron sus clientes.',
       'rev.cta': 'Leer opiniones en Google',
-      'order.title': 'Pida o reserve por WhatsApp',
+      'order.title': 'Su pedido',
       'order.lead': 'Agregue productos desde el menú con el botón +, complete sus datos y le armamos el mensaje listo para enviar. Lo tendremos listo para cuando llegue.',
-      'order.cart': 'Su pedido',
+      'order.cart': 'Productos',
       'order.empty': 'Aún no ha agregado productos. Puede hacerlo desde el menú.',
       'order.total': 'Total aproximado',
       'order.name': 'Su nombre', 'order.nameErr': 'Escriba su nombre para saber a quién atender.',
@@ -45,7 +49,7 @@
       'order.preview': 'Así se verá su mensaje',
       'order.send': 'Enviar por WhatsApp',
       'order.less': 'Quitar uno', 'order.more': 'Agregar uno',
-      'visit.title': 'Cómo llegar',
+      'visit.title': 'Dirección',
       'visit.tip': 'Consejo: los fines de semana el paseo se llena; si viene en carro, llegue con tiempo para parquear.',
       
       'hours.title': 'Horario', 'hours.caption': 'Horario de atención',
@@ -69,7 +73,11 @@
     },
     en: {
       'skip': 'Skip to menu',
-      'nav.menu': 'Menu', 'nav.visit': 'Visit us',
+      'nav.menu': 'Menu', 'nav.visit': 'Address',
+      'drawer.open': 'Open menu', 'drawer.close': 'Close menu', 'drawer.aria': 'Main menu', 'drawer.home': 'Home',
+      'lb.aria': 'Photo gallery', 'lb.close': 'Close', 'lb.prev': 'Previous photo', 'lb.next': 'Next photo', 'lb.photo': 'View photo {n} of {t}',
+      'menu.sub': 'Remove one', 'rev.starsAria': '4.8 out of 5 stars', 'rev.aria': 'Customer reviews', 'rev.google': 'Google review',
+      'hours.svtime': 'El Salvador time: {t}',
       'lang.aria': 'Switch language to Spanish',
       'hero.tag': 'Come, create and enjoy',
       'hero.line': 'Carefully made coffee and a quiet corner to linger, right on Paseo El Carmen.',
@@ -91,9 +99,9 @@
       'rev.src': 'Google rating',
       'rev.body': 'A rating like this is earned one cup at a time. Read the full reviews, exactly as customers wrote them.',
       'rev.cta': 'Read reviews on Google',
-      'order.title': 'Order or book on WhatsApp',
+      'order.title': 'Your order',
       'order.lead': 'Add items from the menu with the + button, fill in your details and we will put the message together, ready to send. It will be ready when you arrive.',
-      'order.cart': 'Your order',
+      'order.cart': 'Items',
       'order.empty': 'You haven’t added anything yet. You can do it from the menu.',
       'order.total': 'Approximate total',
       'order.name': 'Your name', 'order.nameErr': 'Please enter your name so we know who to look after.',
@@ -102,7 +110,7 @@
       'order.preview': 'Your message will look like this',
       'order.send': 'Send on WhatsApp',
       'order.less': 'Remove one', 'order.more': 'Add one',
-      'visit.title': 'Getting here',
+      'visit.title': 'Address',
       'visit.tip': 'Tip: the paseo gets busy on weekends; if you drive, allow extra time to park.',
       
       'hours.title': 'Opening hours', 'hours.caption': 'Opening hours',
@@ -180,6 +188,13 @@
   }
 
   /* ------------------------------------------------------------------
+     Opiniones destacadas: copiar aquí reseñas REALES de Google (cortas).
+     Formato: { es: 'texto', en: 'text', by: 'Nombre como aparece en Google' }
+     Mientras esté vacío, el carrusel no se muestra.
+  ------------------------------------------------------------------ */
+  var REVIEWS = [];
+
+  /* ------------------------------------------------------------------
      Estado
   ------------------------------------------------------------------ */
   var lang = root.lang === 'en' ? 'en' : 'es';
@@ -187,7 +202,7 @@
   try { cart = JSON.parse(sessionStorage.getItem('bc-cart') || '{}') || {}; } catch (e) { cart = {}; }
 
   function t(k) { return (T[lang] && T[lang][k]) || T.es[k] || k; }
-  function fmt(s, o) { return s.replace(/\{(\w)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; }); }
+  function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; }); }
   function money(n) {
     return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
@@ -199,6 +214,22 @@
 
   var BEAN = '<svg viewBox="0 0 100 125" aria-hidden="true"><g transform="rotate(-18 50 62)"><ellipse cx="50" cy="62" rx="38" ry="54" fill="currentColor"/><path d="M45 12c9 17-11 29 0 52s-7 37 5 50" fill="none" stroke="#F5E7DE" stroke-width="7" stroke-linecap="round"/></g></svg>';
   var PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  var MINUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
+  function stepHTML(it, animate) {
+    var q = cart[it.id] || 0, name = it[lang][0], a = animate ? ' step__in' : '';
+    return (q ? '<button class="sub' + a + '" type="button" data-sub="' + it.id + '" aria-label="' + esc(t('menu.sub') + ': ' + name) + '">' + MINUS + '</button>' +
+                '<span class="step__n' + a + '" aria-live="polite">' + q + '</span>' : '') +
+      '<button class="add" type="button" data-add="' + it.id + '" aria-label="' + esc(t('menu.add') + ': ' + name) + '">' + PLUS + '</button>';
+  }
+  function updateStep(id, animate) {
+    var box = menuList.querySelector('[data-step="' + id + '"]'), it = findItem(id); if (!box || !it) return;
+    var hadQty = box.classList.contains('has-qty'), q = cart[id] || 0;
+    var focusAdd = document.activeElement && document.activeElement.closest('[data-step="' + id + '"]');
+    var focusWas = focusAdd ? (document.activeElement.hasAttribute('data-sub') ? 'sub' : 'add') : null;
+    box.innerHTML = stepHTML(it, animate && !hadQty && q > 0);
+    box.classList.toggle('has-qty', q > 0);
+    if (focusWas) { var f = box.querySelector(focusWas === 'sub' && q ? '[data-sub]' : '[data-add]'); if (f) f.focus(); }
+  }
 
   /* ------------------------------------------------------------------
      Render del menú
@@ -225,9 +256,9 @@
             '<div class="item__body">' +
               '<p class="item__name" title="' + esc(name) + '">' + esc(name) + '</p>' +
               (desc ? '<p class="item__desc" title="' + esc(desc) + '">' + esc(desc) + '</p>' : '') +
-              '<div class="item__foot"><p class="item__price">' + money(it.price) + '</p>' + (it.house ? '<span class="tag">' + esc(t('menu.house')) + '</span>' : '') + '</div>' +
+              '<div class="item__foot"><p class="item__price">' + money(it.price) + '</p>' + (it.house ? '<span class="tag">' + esc(t('menu.house')) + '</span>' : '') +
+              '<div class="step' + (cart[it.id] ? ' has-qty' : '') + '" data-step="' + it.id + '">' + stepHTML(it, false) + '</div></div>' +
             '</div>' +
-            '<button class="add' + (cart[it.id] ? ' is-added' : '') + '" type="button" data-add="' + it.id + '" aria-label="' + esc(t('menu.add') + ': ' + name) + '">' + PLUS + '</button>' +
             '</li>';
         });
         html += '</ul>';
@@ -299,12 +330,13 @@
   function saveCart() { try { sessionStorage.setItem('bc-cart', JSON.stringify(cart)); } catch (e) {} }
 
   menuList.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-add]'); if (!b) return;
-    var id = b.getAttribute('data-add'), it = findItem(id); if (!it) return;
-    cart[id] = (cart[id] || 0) + 1;
-    b.classList.add('is-added');
-    saveCart(); renderCart();
-    toast(t('menu.added') + it[lang][0] + ' ×' + cart[id]);
+    var b = e.target.closest('[data-add], [data-sub]'); if (!b) return;
+    var plus = b.hasAttribute('data-add');
+    var id = b.getAttribute(plus ? 'data-add' : 'data-sub'), it = findItem(id); if (!it) return;
+    cart[id] = Math.max(0, (cart[id] || 0) + (plus ? 1 : -1));
+    if (!cart[id]) delete cart[id];
+    saveCart(); renderCart(); updateStep(id, true);
+    if (plus) toast(t('menu.added') + it[lang][0] + ' ×' + cart[id]);
     if (navigator.vibrate) { try { navigator.vibrate(8); } catch (err) {} }
   });
 
@@ -333,11 +365,8 @@
     var b = e.target.closest('[data-q]'); if (!b) return;
     var id = b.getAttribute('data-id');
     cart[id] = Math.max(0, (cart[id] || 0) + Number(b.getAttribute('data-q')));
-    if (!cart[id]) {
-      delete cart[id];
-      var addBtn = menuList.querySelector('[data-add="' + id + '"]'); if (addBtn) addBtn.classList.remove('is-added');
-    }
-    saveCart(); renderCart();
+    if (!cart[id]) delete cart[id];
+    saveCart(); renderCart(); updateStep(id, false);
   });
 
   var form = document.getElementById('orderForm'), preview = document.getElementById('msgPreview');
@@ -407,12 +436,24 @@
     var p = h >= 12 ? 'p.m.' : 'a.m.', x = h % 12 || 12;
     return x + ' ' + p;
   }
+  /* Hora oficial de El Salvador (America/El_Salvador, UTC−6, sin horario de verano) */
   function svNow() {
-    var d = new Date(Date.now() + (new Date().getTimezoneOffset() - 360) * 60000); // UTC−6
-    return { day: d.getDay(), h: d.getHours() + d.getMinutes() / 60 };
+    var d;
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/El_Salvador', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+      var g = function (k) { var p = parts.find(function (x) { return x.type === k; }); return p ? p.value : ''; };
+      var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday'));
+      var H = Number(g('hour')) % 24, M = Number(g('minute'));
+      return { day: wd, h: H + M / 60, H: H, M: M };
+    } catch (e) {
+      d = new Date(Date.now() + (new Date().getTimezoneOffset() - 360) * 60000);
+      return { day: d.getDay(), h: d.getHours() + d.getMinutes() / 60, H: d.getHours(), M: d.getMinutes() };
+    }
   }
+  function clock(H, M) { var p = H >= 12 ? 'p.m.' : 'a.m.'; return (H % 12 || 12) + ':' + (M < 10 ? '0' : '') + M + ' ' + p; }
   function renderHours() {
     var now = svNow(), tb = document.querySelector('#hoursTable tbody'), rows = '';
+    document.getElementById('svTime').textContent = fmt(t('hours.svtime'), { t: clock(now.H, now.M) });
     [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
       var r = HOURS[d], today = d === now.day;
       var name = DAYS[lang][d]; name = name.charAt(0).toUpperCase() + name.slice(1);
@@ -443,6 +484,9 @@
     document.querySelectorAll('[data-i18n-ph]').forEach(function (n) { n.placeholder = t(n.getAttribute('data-i18n-ph')); });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (n) { n.setAttribute('aria-label', t(n.getAttribute('data-i18n-aria'))); });
     renderMenu(); renderCart(); renderHours(); updateFab();
+    if (typeof renderQuotes === 'function') renderQuotes();
+    document.querySelectorAll('.gal__btn').forEach(function (b, i, all) { b.setAttribute('aria-label', fmt(t('lb.photo'), { n: i + 1, t: all.length })); });
+    if (typeof updateFades === 'function') updateFades();
   }
   document.getElementById('langBtn').addEventListener('click', function () {
     lang = lang === 'es' ? 'en' : 'es';
@@ -473,7 +517,8 @@
       if (box.bottom < -100 || box.top > vh + 100) continue;
       var speed = parseFloat(el.getAttribute('data-parallax')) || 0;
       var center = box.top + box.height / 2 - vh / 2;
-      el.style.transform = 'translate3d(0,' + (center * -speed).toFixed(1) + 'px,0)';
+      var rot = parseFloat(el.getAttribute('data-rotate')) || 0;
+      el.style.transform = 'translate3d(0,' + (center * -speed).toFixed(1) + 'px,0)' + (rot ? ' rotate(' + (center * rot).toFixed(1) + 'deg)' : '') + (el.classList.contains('deco-i--leaf2') ? ' scaleX(-1)' : '');
     }
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
@@ -496,7 +541,7 @@
   var hero = document.querySelector('.hero');
   var seq = [
     ['.hero__mark', 0, 16], ['.hero__name', 110, 12], ['.hero__tag', 190, 8],
-    ['.hero__line', 260, 8], ['.rating', 330, 6], ['.hero__actions', 380, 6]
+    ['.hero__deco', 260, 8], ['.rating', 330, 6], ['.hero__actions', 380, 6]
   ];
   seq.forEach(function (s) {
     var el = hero.querySelector(s[0]); if (!el) return;
@@ -505,6 +550,115 @@
   requestAnimationFrame(function () { hero.classList.add('is-in'); });
 
   /* Inicio */
+  /* ------------------------------------------------------------------
+     Barra de categorías: difuminado solo donde hay más contenido
+  ------------------------------------------------------------------ */
+  function updateFades() {
+    var tr = catsTrack, max = tr.scrollWidth - tr.clientWidth;
+    tr.classList.toggle('fade-l', tr.scrollLeft > 4);
+    tr.classList.toggle('fade-r', tr.scrollLeft < max - 4);
+  }
+  catsTrack.addEventListener('scroll', updateFades, { passive: true });
+  window.addEventListener('resize', updateFades, { passive: true });
+
+  /* ------------------------------------------------------------------
+     Menú lateral
+  ------------------------------------------------------------------ */
+  var drawer = document.getElementById('drawer'), menuBtn = document.getElementById('menuBtn');
+  function openDrawer() { if (drawer.open) return; drawer.classList.remove('is-closing'); drawer.showModal(); menuBtn.setAttribute('aria-expanded', 'true'); }
+  function closeDrawer(after) {
+    if (!drawer.open) { if (after) after(); return; }
+    menuBtn.setAttribute('aria-expanded', 'false');
+    if (reduceMQ.matches) { drawer.close(); if (after) after(); return; }
+    drawer.classList.add('is-closing');
+    var done = false, fin = function () { if (done) return; done = true; drawer.classList.remove('is-closing'); drawer.close(); if (after) after(); };
+    drawer.querySelector('.drawer__panel').addEventListener('transitionend', fin, { once: true });
+    setTimeout(fin, 260);
+  }
+  menuBtn.addEventListener('click', openDrawer);
+  document.getElementById('drawerClose').addEventListener('click', function () { closeDrawer(); });
+  drawer.addEventListener('click', function (e) { if (e.target === drawer) closeDrawer(); });
+  drawer.addEventListener('cancel', function (e) { e.preventDefault(); closeDrawer(function () { menuBtn.focus(); }); });
+  drawer.querySelectorAll('.drawer__nav a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var target = document.querySelector(a.getAttribute('href'));
+      drawer.classList.remove('is-closing'); drawer.close(); menuBtn.setAttribute('aria-expanded', 'false');
+      if (target) target.scrollIntoView({ behavior: reduceMQ.matches ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     Visor de la galería
+  ------------------------------------------------------------------ */
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount');
+  var galBtns = [].slice.call(document.querySelectorAll('.gal__btn')), lbIndex = 0, lbOpener = null;
+  var GAL = galBtns.map(function (b) { var im = b.querySelector('img'); return { src: im.getAttribute('src'), alt: im.getAttribute('alt') }; });
+  function lbShow(i, dir) {
+    lbIndex = (i + GAL.length) % GAL.length;
+    var g = GAL[lbIndex];
+    var swap = function () { lbImg.src = g.src; lbImg.alt = g.alt; lbImg.classList.remove('is-swapping'); lbImg.style.transform = ''; };
+    if (dir && !reduceMQ.matches) { lbImg.classList.add('is-swapping'); setTimeout(swap, 120); } else swap();
+    lbCount.textContent = (lbIndex + 1) + ' / ' + GAL.length;
+  }
+  galBtns.forEach(function (b, i) {
+    b.addEventListener('click', function () { lbOpener = b; lbShow(i); lb.showModal(); });
+  });
+  function lbClose() { lb.close(); if (lbOpener) lbOpener.focus(); }
+  document.getElementById('lbClose').addEventListener('click', lbClose);
+  document.getElementById('lbPrev').addEventListener('click', function () { lbShow(lbIndex - 1, -1); });
+  document.getElementById('lbNext').addEventListener('click', function () { lbShow(lbIndex + 1, 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.id === 'lbStage') lbClose(); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') lbShow(lbIndex + 1, 1);
+    if (e.key === 'ArrowLeft') lbShow(lbIndex - 1, -1);
+  });
+  /* Deslizar para cambiar de foto: sigue al dedo y decide por distancia o velocidad */
+  (function () {
+    var x0 = 0, t0 = 0, dx = 0, active = false, id = null;
+    var stage = document.getElementById('lbStage');
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.target !== lbImg || active) return;
+      active = true; id = e.pointerId; x0 = e.clientX; t0 = Date.now(); dx = 0;
+      lbImg.setPointerCapture(id); lbImg.style.transition = 'none';
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!active || e.pointerId !== id) return;
+      dx = e.clientX - x0; lbImg.style.transform = 'translateX(' + dx + 'px)';
+    });
+    function end(e) {
+      if (!active || e.pointerId !== id) return;
+      active = false; lbImg.style.transition = '';
+      var v = Math.abs(dx) / Math.max(1, Date.now() - t0);
+      if (Math.abs(dx) > 70 || (v > 0.4 && Math.abs(dx) > 20)) lbShow(lbIndex + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      else lbImg.style.transform = '';
+    }
+    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  })();
+
+  /* ------------------------------------------------------------------
+     Carrusel de opiniones (solo con reseñas reales)
+  ------------------------------------------------------------------ */
+  function renderQuotes() {
+    var box = document.getElementById('quotes');
+    if (!REVIEWS.length) { box.hidden = true; return; }
+    box.hidden = false;
+    var track = document.getElementById('quotesTrack'), dots = document.getElementById('quotesDots');
+    track.innerHTML = REVIEWS.map(function (r) {
+      return '<figure class="quote"><span class="stars" style="--rate:5" aria-hidden="true"></span>' +
+        '<blockquote class="quote__text">“' + esc(r[lang] || r.es) + '”</blockquote>' +
+        '<figcaption class="quote__by">' + esc(r.by) + ' · ' + esc(t('rev.google')) + '</figcaption></figure>';
+    }).join('');
+    dots.innerHTML = REVIEWS.map(function (_, i) { return '<span' + (i ? '' : ' class="is-on"') + '></span>'; }).join('');
+    track.onscroll = function () {
+      var cards = track.children, mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+      for (var i = 0; i < cards.length; i++) { var c = cards[i], d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }
+      [].forEach.call(dots.children, function (d, i) { d.classList.toggle('is-on', i === best); });
+    };
+  }
+
   applyLang(false);
+  updateFades();
+  setInterval(renderHours, 30000);
   frame();
 })();
