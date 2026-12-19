@@ -1047,3 +1047,15 @@ main > section, .hero { overflow-x: clip; }
 .deco--w1 { width: 58px; height: 58px; right: -10px; top: 2.5rem; }
 .deco--w2 { width: 44px; height: 44px; left: -6px; top: 45%; }
 .deco--w3 { width: 52px; height: 52px; right: 8%; bottom: 3rem; }
+
+/* ===== Ajustes v16: la foto de la franja se funde con el fondo, sin línea ni hueco ===== */
+.band__media {
+  margin-top: -1px;
+  /* La máscara va en el contenedor: así el difuminado no se mueve con el parallax */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.06) 8%, rgba(0,0,0,.2) 16%, rgba(0,0,0,.45) 26%, rgba(0,0,0,.75) 36%, #000 48%);
+          mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.06) 8%, rgba(0,0,0,.2) 16%, rgba(0,0,0,.45) 26%, rgba(0,0,0,.75) 36%, #000 48%);
+}
+.band__media img { left: -1px; width: calc(100% + 2px); max-width: none; }
+.band__media::after {
+  background: linear-gradient(180deg, rgba(34, 38, 21, 0) 0%, rgba(34, 38, 21, 0) 60%, var(--olive) 100%);
+}
