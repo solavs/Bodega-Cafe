@@ -701,6 +701,7 @@
   /* Volver al inicio: logo de la barra y enlace Inicio del menú lateral */
   function toTop() { window.scrollTo({ top: 0, behavior: reduceMQ.matches ? 'auto' : 'smooth' }); }
   document.querySelector('.topbar__brand').addEventListener('click', function (e) { e.preventDefault(); toTop(); });
+  document.querySelectorAll('.topbar__nav a[href="#inicio"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); toTop(); }); });
 
   applyLang(false);
   updateFades();

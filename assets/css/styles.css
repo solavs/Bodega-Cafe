@@ -1187,3 +1187,26 @@ main > section, .hero { overflow-x: clip; }
   .hero__deco { margin-top: -1.25rem; }
   .hero { padding-top: calc(5.5rem + env(safe-area-inset-top, 0px)); padding-bottom: 6.5rem; }
 }
+
+/* ===== v22 · Escritorio: foto pegada a la derecha, difuminada solo a la izquierda y abajo ===== */
+@media (min-width: 1024px) {
+  .hero__photo {
+    justify-self: stretch; width: auto; aspect-ratio: auto;
+    height: clamp(200px, 36vh, 400px); max-height: none;
+    /* llega hasta el borde derecho de la pantalla */
+    margin-right: calc((100vw - min(100vw - 2 * var(--gutter), 68rem)) / -2);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .55) 14%, #000 30%), linear-gradient(180deg, #000 58%, rgba(0, 0, 0, .5) 80%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .55) 14%, #000 30%), linear-gradient(180deg, #000 58%, rgba(0, 0, 0, .5) 80%, transparent 100%);
+            mask-composite: intersect;
+  }
+  .hero__photo img { object-position: 50% 42%; }
+}
+
+/* Barra superior: entre 760 px y el ancho donde caben todas, solo Menú y Dirección */
+.topbar__nav .nav-x { display: none; }
+/* Desde 1200 px caben todas las secciones (ES y EN): se muestran y sobra el menú lateral */
+@media (min-width: 1200px) {
+  .topbar__nav .nav-x { display: block; }
+  .burger { display: none; }
+}
