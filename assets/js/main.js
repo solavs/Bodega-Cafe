@@ -15,15 +15,15 @@
       'nav.menu': 'Menú', 'nav.visit': 'Dirección',
       'drawer.open': 'Abrir menú', 'drawer.close': 'Cerrar menú', 'drawer.aria': 'Menú principal', 'drawer.home': 'Inicio',
       'lb.aria': 'Galería de fotos', 'lb.close': 'Cerrar', 'lb.prev': 'Foto anterior', 'lb.next': 'Foto siguiente', 'lb.photo': 'Ver foto {n} de {t}',
-      'menu.sub': 'Quitar uno', 'rev.starsAria': '4.8 de 5 estrellas', 'rev.aria': 'Opiniones de clientes', 'rev.google': 'Reseña en Google',
+      'menu.sub': 'Quitar uno', 'rev.starsAria': '4.8 de 5 estrellas', 'rev.aria': 'Opiniones de clientes', 'rev.google': 'Reseña en Google', 'rev.sampleTag': 'Muestra', 'rev.sampleText': 'Aquí irá una opinión corta y real de un cliente de Google.', 'rev.sampleBy': 'Opinión {n} de 5 · Google', 'rev.sampleNote': 'Opiniones de muestra; se reemplazan por reseñas reales de Google.',
       'hours.svtime': 'Hora de El Salvador: {t}',
       'lang.aria': 'Cambiar idioma a inglés',
       'hero.tag': 'Ven, crea y disfruta',
       'hero.line': 'Un cafecito bien hecho y un rincón tranquilo para quedarse, en pleno Paseo El Carmen.',
       'hero.google': 'en Google',
-      'hero.cta': 'Ver el menú', 'hero.cta2': 'Cómo llegar',
-      'band.title': 'Hecho con calma, taza por taza',
-      'band.body': 'Del grano a su mesa: espresso, filtrados y bebidas frías, con algo dulce para acompañar.',
+      'hero.cta': 'Ver el menú', 'hero.cta2': 'Cómo llegar', 'hero.cta3': 'Ver horario',
+      'band.title': 'Como en casa, entre amigos',
+      'band.body': 'Donde los momentos importan. Ven a compartir y disfrutar de lo que Bodega Café tiene para ti.',
       'menu.title': 'Menú',
       'menu.notice': 'Menú y precios de muestra para esta vista previa; se reemplazan por el menú real.',
       'menu.catsAria': 'Categorías del menú',
@@ -31,9 +31,9 @@
       'menu.empty': 'Pronto agregaremos productos en esta categoría.',
       'menu.house': 'De la casa',
       'exp.title': 'La experiencia',
-      'exp.lead': 'Un café de la mañana, una plática que se alarga o una tarde de trabajo con algo dulce al lado: en el Paseo El Carmen hay un rincón para eso.',
+      'exp.lead': 'Un café de la mañana, una plática que se alarga o una tarde de trabajo con algo dulce al lado: en el Paseo El Carmen está el lugar adecuado.',
       'exp.motto': 'Ven, crea y disfruta',
-      'exp.body': 'Llegue sin prisa, traiga su libreta o su plática pendiente y quédese el tiempo que quiera.',
+      'exp.body': 'Un espacio cómodo, atención cercana y la confianza de sus clientes: 4.8 estrellas en Google.',
       'rev.title': 'Lo que dicen sus clientes',
       'rev.src': 'Calificación en Google',
       'rev.body': 'Una calificación así se gana taza por taza. Lea las opiniones completas, tal como las escribieron sus clientes.',
@@ -45,7 +45,7 @@
       'order.total': 'Total aproximado',
       'order.name': 'Su nombre', 'order.nameErr': 'Escriba su nombre para saber a quién atender.',
       'order.people': 'Personas', 'order.when': 'Día y hora', 'order.whenPh': 'Ej.: sábado, 4 p.m.',
-      'order.note': 'Nota', 'order.peopleErr': 'Indique cuántas personas.', 'order.whenErr': 'Indique el día y la hora.', 'order.noteErr': 'Escriba una nota (por ejemplo, «ninguna»).', 'order.notePh': 'Ej.: leche deslactosada, sin azúcar…',
+      'order.note': 'Nota (opcional)', 'order.peopleErr': 'Indique cuántas personas.', 'order.whenErr': 'Indique el día y la hora.', 'order.noteErr': 'Escriba una nota (por ejemplo, «ninguna»).', 'order.notePh': 'Ej.: leche deslactosada, sin azúcar…',
       'order.preview': 'Así se verá su mensaje',
       'order.send': 'Enviar por WhatsApp',
       'order.less': 'Quitar uno', 'order.more': 'Agregar uno',
@@ -76,15 +76,15 @@
       'nav.menu': 'Menu', 'nav.visit': 'Address',
       'drawer.open': 'Open menu', 'drawer.close': 'Close menu', 'drawer.aria': 'Main menu', 'drawer.home': 'Home',
       'lb.aria': 'Photo gallery', 'lb.close': 'Close', 'lb.prev': 'Previous photo', 'lb.next': 'Next photo', 'lb.photo': 'View photo {n} of {t}',
-      'menu.sub': 'Remove one', 'rev.starsAria': '4.8 out of 5 stars', 'rev.aria': 'Customer reviews', 'rev.google': 'Google review',
+      'menu.sub': 'Remove one', 'rev.starsAria': '4.8 out of 5 stars', 'rev.aria': 'Customer reviews', 'rev.google': 'Google review', 'rev.sampleTag': 'Sample', 'rev.sampleText': 'A short, real review from a Google customer will go here.', 'rev.sampleBy': 'Review {n} of 5 · Google', 'rev.sampleNote': 'Sample reviews; they will be replaced by real Google reviews.',
       'hours.svtime': 'El Salvador time: {t}',
       'lang.aria': 'Switch language to Spanish',
       'hero.tag': 'Come, create and enjoy',
       'hero.line': 'Carefully made coffee and a quiet corner to linger, right on Paseo El Carmen.',
       'hero.google': 'on Google',
-      'hero.cta': 'See the menu', 'hero.cta2': 'Get directions',
-      'band.title': 'Made slowly, one cup at a time',
-      'band.body': 'From bean to table: espresso, pour-overs and cold drinks, with something sweet on the side.',
+      'hero.cta': 'See the menu', 'hero.cta2': 'Directions', 'hero.cta3': 'See hours',
+      'band.title': 'Like home, among friends',
+      'band.body': 'Where moments matter. Come share and enjoy everything Bodega Café has for you.',
       'menu.title': 'Menu',
       'menu.notice': 'Sample menu and prices for this preview; they will be replaced with the real menu.',
       'menu.catsAria': 'Menu categories',
@@ -92,9 +92,9 @@
       'menu.empty': 'Items for this category are coming soon.',
       'menu.house': 'House special',
       'exp.title': 'The experience',
-      'exp.lead': 'A morning coffee, a chat that runs long or an afternoon of work with something sweet on the side: on Paseo El Carmen there is a corner for that.',
+      'exp.lead': 'A morning coffee, a chat that runs long or an afternoon of work with something sweet on the side: Paseo El Carmen is the right place.',
       'exp.motto': 'Come, create and enjoy',
-      'exp.body': 'Arrive with no rush, bring your notebook or that long-overdue chat, and stay as long as you like.',
+      'exp.body': 'A comfortable space, friendly service and the trust of its customers: 4.8 stars on Google.',
       'rev.title': 'What customers say',
       'rev.src': 'Google rating',
       'rev.body': 'A rating like this is earned one cup at a time. Read the full reviews, exactly as customers wrote them.',
@@ -106,7 +106,7 @@
       'order.total': 'Approximate total',
       'order.name': 'Your name', 'order.nameErr': 'Please enter your name so we know who to look after.',
       'order.people': 'People', 'order.when': 'Day and time', 'order.whenPh': 'e.g. Saturday, 4 p.m.',
-      'order.note': 'Note', 'order.peopleErr': 'Tell us how many people.', 'order.whenErr': 'Tell us the day and time.', 'order.noteErr': 'Write a note (for example, “none”).', 'order.notePh': 'e.g. lactose-free milk, no sugar…',
+      'order.note': 'Note (optional)', 'order.peopleErr': 'Tell us how many people.', 'order.whenErr': 'Tell us the day and time.', 'order.noteErr': 'Write a note (for example, “none”).', 'order.notePh': 'e.g. lactose-free milk, no sugar…',
       'order.preview': 'Your message will look like this',
       'order.send': 'Send on WhatsApp',
       'order.less': 'Remove one', 'order.more': 'Add one',
@@ -193,6 +193,7 @@
      Mientras esté vacío, el carrusel no se muestra.
   ------------------------------------------------------------------ */
   var REVIEWS = [];
+  var CAT_ICON = { calientes: 'i-cup', frias: 'i-juice', desayunos: 'i-egg', salados: 'i-sandwich', postres: 'i-cake' };
 
   /* ------------------------------------------------------------------
      Estado
@@ -240,9 +241,9 @@
   function renderMenu() {
     var chips = '', html = '';
     MENU.forEach(function (c) {
-      chips += '<button class="chip" type="button" role="tab" id="tab-' + c.id + '" aria-controls="cat-' + c.id + '" data-cat="' + c.id + '" title="' + esc(c[lang]) + '">' + esc(c[lang]) + '</button>';
+      chips += '<button class="chip" type="button" role="tab" id="tab-' + c.id + '" aria-controls="cat-' + c.id + '" data-cat="' + c.id + '" title="' + esc(c[lang]) + '"><svg class="chip__i" aria-hidden="true"><use href="#' + (CAT_ICON[c.id] || 'i-bean') + '"/></svg><span>' + esc(c[lang]) + '</span></button>';
       html += '<section class="cat" role="tabpanel" id="cat-' + c.id + '" aria-labelledby="h-' + c.id + '" tabindex="-1">' +
-        '<div class="cat__head"><span class="cat__bean">' + BEAN + '</span><h3 class="cat__title" id="h-' + c.id + '">' + esc(c[lang]) + '</h3></div>';
+        '<div class="cat__head sr"><span class="cat__bean">' + BEAN + '</span><h3 class="cat__title" id="h-' + c.id + '">' + esc(c[lang]) + '</h3></div>';
       if (!c.items.length) {
         html += '<p class="empty-cat">' + esc(t('menu.empty')) + '</p>';
       } else {
@@ -395,7 +396,7 @@
     return lines.join('\n');
   }
   function updatePreview() { preview.textContent = buildMessage(); }
-  var REQUIRED = ['fName', 'fPeople', 'fWhen', 'fNote'];
+  var REQUIRED = ['fName', 'fPeople', 'fWhen'];
   function isValid(el) {
     var v = el.value.trim();
     if (el.type === 'number') return v !== '' && Number(v) >= 1 && Number(v) <= 30;
@@ -453,7 +454,6 @@
   function clock(H, M) { var p = H >= 12 ? 'p.m.' : 'a.m.'; return (H % 12 || 12) + ':' + (M < 10 ? '0' : '') + M + ' ' + p; }
   function renderHours() {
     var now = svNow(), tb = document.querySelector('#hoursTable tbody'), rows = '';
-    document.getElementById('svTime').textContent = fmt(t('hours.svtime'), { t: clock(now.H, now.M) });
     [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
       var r = HOURS[d], today = d === now.day;
       var name = DAYS[lang][d]; name = name.charAt(0).toUpperCase() + name.slice(1);
@@ -518,7 +518,7 @@
       var speed = parseFloat(el.getAttribute('data-parallax')) || 0;
       var center = box.top + box.height / 2 - vh / 2;
       var rot = parseFloat(el.getAttribute('data-rotate')) || 0;
-      el.style.transform = 'translate3d(0,' + (center * -speed).toFixed(1) + 'px,0)' + (rot ? ' rotate(' + (center * rot).toFixed(1) + 'deg)' : '') + (el.classList.contains('deco-i--leaf2') ? ' scaleX(-1)' : '');
+      el.style.transform = 'translate3d(0,' + (center * -speed).toFixed(1) + 'px,0)' + (rot ? ' rotate(' + (center * rot).toFixed(1) + 'deg)' : '');
     }
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
@@ -641,15 +641,22 @@
   ------------------------------------------------------------------ */
   function renderQuotes() {
     var box = document.getElementById('quotes');
-    if (!REVIEWS.length) { box.hidden = true; return; }
+    var sample = !REVIEWS.length;
+    var list = sample ? [1, 2, 3, 4, 5] : REVIEWS.slice(0, 5);
     box.hidden = false;
+    document.getElementById('quotesNote').hidden = !sample;
     var track = document.getElementById('quotesTrack'), dots = document.getElementById('quotesDots');
-    track.innerHTML = REVIEWS.map(function (r) {
-      return '<figure class="quote"><span class="stars" style="--rate:5" aria-hidden="true"></span>' +
+    track.innerHTML = list.map(function (r, i) {
+      if (sample) {
+        return '<figure class="quote quote--sample"><div class="quote__top"><span class="stars" style="--rate:5" aria-hidden="true"></span><span class="quote__tag">' + esc(t('rev.sampleTag')) + '</span></div>' +
+          '<blockquote class="quote__text">' + esc(t('rev.sampleText')) + '</blockquote>' +
+          '<figcaption class="quote__by">' + esc(fmt(t('rev.sampleBy'), { n: i + 1 })) + '</figcaption></figure>';
+      }
+      return '<figure class="quote"><div class="quote__top"><span class="stars" style="--rate:5" aria-hidden="true"></span></div>' +
         '<blockquote class="quote__text">“' + esc(r[lang] || r.es) + '”</blockquote>' +
         '<figcaption class="quote__by">' + esc(r.by) + ' · ' + esc(t('rev.google')) + '</figcaption></figure>';
     }).join('');
-    dots.innerHTML = REVIEWS.map(function (_, i) { return '<span' + (i ? '' : ' class="is-on"') + '></span>'; }).join('');
+    dots.innerHTML = list.map(function (_, i) { return '<span' + (i ? '' : ' class="is-on"') + '></span>'; }).join('');
     track.onscroll = function () {
       var cards = track.children, mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
       for (var i = 0; i < cards.length; i++) { var c = cards[i], d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }
