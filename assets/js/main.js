@@ -30,7 +30,7 @@
       'menu.add': 'Agregar al pedido', 'menu.added': 'Agregado: ',
       'menu.empty': 'Pronto agregaremos productos en esta categoría.',
       'menu.house': 'De la casa',
-      'exp.title': 'La experiencia',
+      'exp.title': 'Vive la experiencia',
       'exp.lead': 'Un café de la mañana, una plática que se alarga o una tarde de trabajo con algo dulce al lado: en el Paseo El Carmen está el lugar adecuado.',
       'exp.motto': 'Ven, crea y disfruta',
       'rev.title': 'Lo que dicen sus clientes',
@@ -90,7 +90,7 @@
       'menu.add': 'Add to order', 'menu.added': 'Added: ',
       'menu.empty': 'Items for this category are coming soon.',
       'menu.house': 'House special',
-      'exp.title': 'The experience',
+      'exp.title': 'Live the experience',
       'exp.lead': 'A morning coffee, a chat that runs long or an afternoon of work with something sweet on the side: Paseo El Carmen is the right place.',
       'exp.motto': 'Come, create and enjoy',
       'rev.title': 'What customers say',
@@ -585,7 +585,7 @@
   document.getElementById('drawerClose').addEventListener('click', function () { closeDrawer(); });
   drawer.addEventListener('click', function (e) { if (e.target === drawer) closeDrawer(); });
   drawer.addEventListener('cancel', function (e) { e.preventDefault(); closeDrawer(function () { menuBtn.focus(); }); });
-  drawer.querySelectorAll('.drawer__nav a').forEach(function (a) {
+  drawer.querySelectorAll('.drawer__nav a, .drawer__brand').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       var target = document.querySelector(a.getAttribute('href'));
