@@ -13,7 +13,7 @@
     es: {
       'skip': 'Saltar al menú',
       'nav.menu': 'Menú', 'nav.visit': 'Dirección',
-      'drawer.open': 'Abrir menú', 'drawer.close': 'Cerrar menú', 'drawer.aria': 'Menú principal', 'drawer.home': 'Inicio', 'ws.title': 'Talleres', 'ws.lead': 'Aprenda más sobre el café junto al equipo de Bodega Café, en la misma barra donde lo preparan.', 'ws.notice': 'Información de muestra: el tema, las fechas y el cupo del taller se confirman con Bodega Café.', 'ws.cta': 'Preguntar por el próximo taller', 'ws.msg': '¡Hola, Bodega Café! Quisiera información sobre sus talleres de café.',
+      'drawer.open': 'Abrir menú', 'drawer.close': 'Cerrar menú', 'drawer.aria': 'Menú principal', 'drawer.home': 'Inicio', 'ws.title': 'Talleres', 'ws.kicker': 'Taller de métodos', 'ws.name': 'El arte de la prensa francesa', 'ws.lead': 'Técnica, extracción y bebidas creativas: aprenda a preparar café con la técnica correcta y a lograr un sabor más intenso y equilibrado.', 'ws.kitTitle': 'Se lleva su kit cafetero', 'ws.kit1': 'Café gourmet (200 g)', 'ws.kit2': 'Prensa francesa de 1 L', 'ws.kit3': 'Espumador de leche', 'ws.kit4': 'Taza de cerámica', 'ws.meta': 'Última edición: 18 de abril de 2026 · $40 · cupos limitados', 'drawer.contact': 'Contacto',
       'lb.aria': 'Galería de fotos', 'lb.close': 'Cerrar', 'lb.prev': 'Foto anterior', 'lb.next': 'Foto siguiente', 'lb.photo': 'Ver foto {n} de {t}',
       'menu.sub': 'Quitar uno', 'rev.starsAria': '4.8 de 5 estrellas', 'rev.aria': 'Opiniones de clientes', 'rev.google': 'Reseña en Google', 'rev.five': '5 de 5 estrellas', 'rev.sampleTag': 'Muestra', 'rev.sampleText': 'Aquí irá una opinión corta y real de un cliente de Google.', 'rev.sampleBy': 'Opinión {n} de 5 · Google', 'rev.sampleNote': 'Opiniones de muestra; se reemplazan por reseñas reales de Google.',
       'hours.svtime': 'Hora de El Salvador: {t}',
@@ -56,7 +56,7 @@
       'hours.openUntil': 'Abierto ahora · cierra a las {t}',
       'hours.opensAt': 'Cerrado ahora · abre {d} a las {t}',
       'hours.todayWord': 'hoy', 'hours.tomorrow': 'mañana',
-      'foot.photos': 'Fotos de la galería: Bodega Café. Fotos del menú y de la franja: ilustrativas de Unsplash (Licencia Unsplash); se reemplazan por fotos propias.',
+      'foot.photos': 'Fotos de la galería y del taller: Bodega Café. Fotos del menú y de la franja: ilustrativas de Unsplash (Licencia Unsplash); se reemplazan por fotos propias.',
       'foot.creditsLink': 'Créditos de fotos y fuentes',
       'foot.fonts': 'Tipografías Gloock y Montserrat (SIL Open Font License). Logo © Bodega Café.',
       'foot.by': 'Vista previa preparada por Solavs',
@@ -73,7 +73,7 @@
     en: {
       'skip': 'Skip to menu',
       'nav.menu': 'Menu', 'nav.visit': 'Address',
-      'drawer.open': 'Open menu', 'drawer.close': 'Close menu', 'drawer.aria': 'Main menu', 'drawer.home': 'Home', 'ws.title': 'Workshops', 'ws.lead': 'Learn more about coffee with the Bodega Café team, at the same bar where they make it.', 'ws.notice': 'Sample information: the workshop topic, dates and spots are confirmed with Bodega Café.', 'ws.cta': 'Ask about the next workshop', 'ws.msg': 'Hello, Bodega Café! I would like information about your coffee workshops.',
+      'drawer.open': 'Open menu', 'drawer.close': 'Close menu', 'drawer.aria': 'Main menu', 'drawer.home': 'Home', 'ws.title': 'Workshops', 'ws.kicker': 'Brewing methods workshop', 'ws.name': 'The art of the French press', 'ws.lead': 'Technique, extraction and creative drinks: learn to brew coffee the right way and get a fuller, more balanced flavour.', 'ws.kitTitle': 'You take home a coffee kit', 'ws.kit1': 'Gourmet coffee (200 g)', 'ws.kit2': '1 L French press', 'ws.kit3': 'Milk frother', 'ws.kit4': 'Ceramic mug', 'ws.meta': 'Last edition: April 18, 2026 · $40 · limited spots', 'drawer.contact': 'Contact',
       'lb.aria': 'Photo gallery', 'lb.close': 'Close', 'lb.prev': 'Previous photo', 'lb.next': 'Next photo', 'lb.photo': 'View photo {n} of {t}',
       'menu.sub': 'Remove one', 'rev.starsAria': '4.8 out of 5 stars', 'rev.aria': 'Customer reviews', 'rev.google': 'Google review', 'rev.five': '5 out of 5 stars', 'rev.sampleTag': 'Sample', 'rev.sampleText': 'A short, real review from a Google customer will go here.', 'rev.sampleBy': 'Review {n} of 5 · Google', 'rev.sampleNote': 'Sample reviews; they will be replaced by real Google reviews.',
       'hours.svtime': 'El Salvador time: {t}',
@@ -116,7 +116,7 @@
       'hours.openUntil': 'Open now · closes at {t}',
       'hours.opensAt': 'Closed now · opens {d} at {t}',
       'hours.todayWord': 'today', 'hours.tomorrow': 'tomorrow',
-      'foot.photos': 'Gallery photos: Bodega Café. Menu and banner photos: illustrative, from Unsplash (Unsplash License); to be replaced with the café’s own.',
+      'foot.photos': 'Gallery and workshop photos: Bodega Café. Menu and banner photos: illustrative, from Unsplash (Unsplash License); to be replaced with the café’s own.',
       'foot.creditsLink': 'Photo and font credits',
       'foot.fonts': 'Gloock and Montserrat typefaces (SIL Open Font License). Logo © Bodega Café.',
       'foot.by': 'Preview prepared by Solavs',
@@ -430,7 +430,7 @@
   });
 
   var fab = document.getElementById('waFab');
-  function updateFab() { fab.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t('msg.fab')); var ws = document.getElementById('wsBtn'); if (ws) ws.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t('ws.msg')); }
+  function updateFab() { fab.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t('msg.fab')); var fw = document.getElementById('footWa'); if (fw) fw.href = fab.href; }
 
   /* ------------------------------------------------------------------
      Horario (hora de El Salvador, UTC−6)
