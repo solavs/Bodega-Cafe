@@ -521,7 +521,6 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
   .js .hero [data-enter] { opacity: 1; }
   .hero.is-in [data-enter] { animation: fade 200ms ease both !important; }
   .js .reveal { transform: none; transition: opacity 200ms ease; }
-  [data-parallax] { transform: none !important; }
   .btn:active, .chip:active, .add:active, .map-btn:active, .wa-fab:active { transform: none; }
   .toast { transform: none; }
 }
@@ -907,7 +906,6 @@ main > section, .hero { overflow-x: clip; }
 @keyframes lever { 0% { transform: none; } 35% { transform: translateY(30px); } 70% { transform: translateY(30px); } 100% { transform: none; } }
 .score__feet { position: absolute; left: 18%; right: 18%; bottom: -9px; height: 9px; display: flex; justify-content: space-between; pointer-events: none; }
 .score__feet::before, .score__feet::after { content: ""; width: 22px; height: 9px; border-radius: 0 0 6px 6px; background: rgba(245, 231, 222, .2); }
-@media (prefers-reduced-motion: reduce) { .score.is-in .score__lever { animation: none; } }
 
 /* ===== Ajustes v10 ===== */
 .drawer__nav a { min-height: 74px; }
@@ -925,4 +923,12 @@ main > section, .hero { overflow-x: clip; }
 .hero.is-in .deco-i--cup   { animation-duration: 4.2s; animation-delay: -0.9s; }
 .hero.is-in .deco-i--leaf2 { animation-duration: 3.6s; animation-delay: -2.3s; }
 .hero.is-in .deco-i--bean2 { animation-duration: 4s;   animation-delay: -1.2s; }
-@media (prefers-reduced-motion: reduce) { .hero.is-in .deco-i { animation: none; } }
+/* A pedido del negocio, los íconos flotantes y la palanca se mueven siempre. */
+@media (prefers-reduced-motion: reduce) {
+  .hero.is-in .deco-i--bean  { animation-duration: 3.8s !important; animation-delay: -0.4s !important; }
+  .hero.is-in .deco-i--leaf  { animation-duration: 3.4s !important; animation-delay: -1.6s !important; }
+  .hero.is-in .deco-i--cup   { animation-duration: 4.2s !important; animation-delay: -0.9s !important; }
+  .hero.is-in .deco-i--leaf2 { animation-duration: 3.6s !important; animation-delay: -2.3s !important; }
+  .hero.is-in .deco-i--bean2 { animation-duration: 4s !important;   animation-delay: -1.2s !important; }
+  .score.is-in .score__lever { animation-duration: 900ms !important; animation-delay: 400ms !important; }
+}

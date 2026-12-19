@@ -517,7 +517,7 @@
     ticking = false;
     var y = window.scrollY;
     topbar.classList.toggle('is-scrolled', y > 40);
-    if (reduceMQ.matches) return;
+    /* Parallax decorativo activo siempre, a pedido del negocio, aunque el equipo pida menos movimiento. */
     for (var i = 0; i < parallaxEls.length; i++) {
       var el = parallaxEls[i], box = (el.closest('.band__media, .beat__img, .hero__mark') || el.parentElement).getBoundingClientRect();
       if (box.bottom < -100 || box.top > vh + 100) continue;
