@@ -1166,3 +1166,24 @@ main > section, .hero { overflow-x: clip; }
   .hero__actions .btn { min-height: 46px; padding-block: .5rem; }
   .hero { padding-bottom: calc(84px + var(--safe-b)); }
 }
+
+/* ===== v21 · Portada en escritorio: foto de la barra en la columna derecha ===== */
+.hero__photo { display: none; } /* en teléfono no se muestra ni se descarga */
+@media (min-width: 1024px) {
+  .hero__inner {
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    grid-template-areas: "logo ." "logo photo" "logo deco" "logo rating" "logo actions" "logo .";
+  }
+  .hero__photo {
+    display: block; grid-area: photo; width: min(100%, 34rem); aspect-ratio: 3 / 2; max-height: clamp(170px, 34vh, 340px);
+    /* Difuminado ovalado: la foto se funde con el fondo por todos lados, sin esquinas marcadas */
+    -webkit-mask-image: radial-gradient(ellipse 62% 64% at 50% 46%, #000 48%, transparent 100%), linear-gradient(90deg, transparent 0, #000 20%, #000 80%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 58%, transparent 100%);
+    -webkit-mask-composite: source-in, source-in;
+            mask-image: radial-gradient(ellipse 62% 64% at 50% 46%, #000 48%, transparent 100%), linear-gradient(90deg, transparent 0, #000 20%, #000 80%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 58%, transparent 100%);
+            mask-composite: intersect, intersect;
+    animation: fade 1s var(--ease-out) 200ms both;
+  }
+  .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+  .hero__deco { margin-top: -1.25rem; }
+  .hero { padding-top: calc(5.5rem + env(safe-area-inset-top, 0px)); padding-bottom: 6.5rem; }
+}
