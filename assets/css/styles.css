@@ -1254,3 +1254,23 @@ main > section, .hero { overflow-x: clip; }
   /* Menú superior: como antes, solo con el texto un poco más fuerte */
   .topbar__nav a { font-weight: 600; white-space: nowrap; }
 }
+
+/* ===== v25 · Escritorio: emblema solo a la izquierda; nombre, lema, calificación y botones a la derecha ===== */
+@media (min-width: 1024px) {
+  .hero__inner {
+    width: min(100%, 76rem);
+    grid-template-columns: auto auto; justify-content: center; /* el conjunto queda centrado en la pantalla */
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    grid-template-areas: "mark ." "mark name" "mark tag" "mark rating" "mark actions" "mark .";
+    column-gap: clamp(3rem, 6vw, 6.5rem);
+  }
+  .hero__logo { display: contents; } /* sus piezas se acomodan por separado en la cuadrícula */
+  .hero__photo { display: none; }
+  .hero__mark { grid-area: mark; align-self: center; }
+  .hero__mark img { width: min(22vw, 30vh, 330px); }
+  .hero__name { grid-area: name; margin-top: 0; width: clamp(320px, 30vw, 470px); }
+  .hero__tag { grid-area: tag; margin-top: 1rem; font-size: clamp(1.2rem, 1.5vw, 1.45rem); }
+  .rating { grid-area: rating; margin-top: 1.6rem; }
+  .hero__actions { grid-area: actions; margin-top: 1rem; width: min(100%, 32rem); }
+  .hero__bean { left: 24%; }
+}
