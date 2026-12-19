@@ -991,3 +991,39 @@ main > section, .hero { overflow-x: clip; }
 .drawer__brand { display: flex; align-items: center; gap: .7rem; min-height: 44px; margin-right: auto; color: inherit; text-decoration: none; border-radius: 12px; }
 .drawer__brand:active { opacity: .7; }
 .hours__table tr:not(.is-today) { border-radius: 0; }
+
+/* ===== Ajustes v14: giro más pequeño y más lento ===== */
+@keyframes orbitL2 {
+  0.0% { translate: -0.0px -2.5px; }
+  12.5% { translate: -1.77px -1.77px; }
+  25.0% { translate: -2.5px -0.0px; }
+  37.5% { translate: -1.77px 1.77px; }
+  50.0% { translate: -0.0px 2.5px; }
+  62.5% { translate: 1.77px 1.77px; }
+  75.0% { translate: 2.5px 0.0px; }
+  87.5% { translate: 1.77px -1.77px; }
+  100.0% { translate: 0.0px -2.5px; }
+}
+@keyframes orbitR2 {
+  0.0% { translate: 0.0px -2.5px; }
+  12.5% { translate: 1.77px -1.77px; }
+  25.0% { translate: 2.5px -0.0px; }
+  37.5% { translate: 1.77px 1.77px; }
+  50.0% { translate: 0.0px 2.5px; }
+  62.5% { translate: -1.77px 1.77px; }
+  75.0% { translate: -2.5px 0.0px; }
+  87.5% { translate: -1.77px -1.77px; }
+  100.0% { translate: -0.0px -2.5px; }
+}
+.hero.is-in .deco-i--bean { animation: orbitL2 10s linear -1.3s infinite; }
+.hero.is-in .deco-i--leaf { animation: orbitR2 9.2s linear -3.4s infinite; }
+.hero.is-in .deco-i--cup { animation: orbitL2 11s linear -2.2s infinite; }
+.hero.is-in .deco-i--leaf2 { animation: orbitR2 9.8s linear -5.1s infinite; }
+.hero.is-in .deco-i--bean2 { animation: orbitL2 10.4s linear -4s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero.is-in .deco-i--bean { animation-duration: 10s !important; animation-delay: -1.3s !important; }
+  .hero.is-in .deco-i--leaf { animation-duration: 9.2s !important; animation-delay: -3.4s !important; }
+  .hero.is-in .deco-i--cup { animation-duration: 11s !important; animation-delay: -2.2s !important; }
+  .hero.is-in .deco-i--leaf2 { animation-duration: 9.8s !important; animation-delay: -5.1s !important; }
+  .hero.is-in .deco-i--bean2 { animation-duration: 10.4s !important; animation-delay: -4s !important; }
+}
