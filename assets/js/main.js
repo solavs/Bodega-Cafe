@@ -15,7 +15,7 @@
       'nav.menu': 'Menú', 'nav.visit': 'Dirección',
       'drawer.open': 'Abrir menú', 'drawer.close': 'Cerrar menú', 'drawer.aria': 'Menú principal', 'drawer.home': 'Inicio', 'ws.title': 'Talleres', 'ws.kicker': 'Taller de métodos', 'ws.name': 'El arte de la prensa francesa', 'ws.lead': 'Técnica, extracción y bebidas creativas: aprenda a preparar café con la técnica correcta y a lograr un sabor más intenso y equilibrado.', 'ws.kitTitle': 'Se lleva su kit cafetero', 'ws.kit1': 'Café gourmet (200 g)', 'ws.kit2': 'Prensa francesa de 1 L', 'ws.kit3': 'Espumador de leche', 'ws.kit4': 'Taza de cerámica', 'ws.meta': 'Última edición: 18 de abril de 2026 · $40 · cupos limitados', 'drawer.contact': 'Contacto',
       'lb.aria': 'Galería de fotos', 'lb.close': 'Cerrar', 'lb.prev': 'Foto anterior', 'lb.next': 'Foto siguiente', 'lb.photo': 'Ver foto {n} de {t}',
-      'menu.sub': 'Quitar uno', 'rev.starsAria': '4.8 de 5 estrellas', 'rev.aria': 'Opiniones de clientes', 'rev.google': 'Reseña en Google', 'rev.five': '5 de 5 estrellas', 'rev.sampleTag': 'Muestra', 'rev.sampleText': 'Aquí irá una opinión corta y real de un cliente de Google.', 'rev.sampleBy': 'Opinión {n} de 5 · Google', 'rev.sampleNote': 'Opiniones de muestra; se reemplazan por reseñas reales de Google.',
+      'menu.sub': 'Quitar uno', 'rev.starsAria': '4.8 de 5 estrellas', 'rev.aria': 'Opiniones de clientes', 'rev.google': 'Reseña en Google', 'rev.five': '5 de 5 estrellas', 'rev.prev': 'Opinión anterior', 'rev.next': 'Opinión siguiente', 'rev.sampleTag': 'Muestra', 'rev.sampleText': 'Aquí irá una opinión corta y real de un cliente de Google.', 'rev.sampleBy': 'Opinión {n} de 5 · Google', 'rev.sampleNote': 'Opiniones de muestra; se reemplazan por reseñas reales de Google.',
       'hours.svtime': 'Hora de El Salvador: {t}',
       'lang.aria': 'Cambiar idioma a inglés',
       'hero.tag': 'Ven, crea y disfruta',
@@ -75,7 +75,7 @@
       'nav.menu': 'Menu', 'nav.visit': 'Address',
       'drawer.open': 'Open menu', 'drawer.close': 'Close menu', 'drawer.aria': 'Main menu', 'drawer.home': 'Home', 'ws.title': 'Workshops', 'ws.kicker': 'Brewing methods workshop', 'ws.name': 'The art of the French press', 'ws.lead': 'Technique, extraction and creative drinks: learn to brew coffee the right way and get a fuller, more balanced flavour.', 'ws.kitTitle': 'You take home a coffee kit', 'ws.kit1': 'Gourmet coffee (200 g)', 'ws.kit2': '1 L French press', 'ws.kit3': 'Milk frother', 'ws.kit4': 'Ceramic mug', 'ws.meta': 'Last edition: April 18, 2026 · $40 · limited spots', 'drawer.contact': 'Contact',
       'lb.aria': 'Photo gallery', 'lb.close': 'Close', 'lb.prev': 'Previous photo', 'lb.next': 'Next photo', 'lb.photo': 'View photo {n} of {t}',
-      'menu.sub': 'Remove one', 'rev.starsAria': '4.8 out of 5 stars', 'rev.aria': 'Customer reviews', 'rev.google': 'Google review', 'rev.five': '5 out of 5 stars', 'rev.sampleTag': 'Sample', 'rev.sampleText': 'A short, real review from a Google customer will go here.', 'rev.sampleBy': 'Review {n} of 5 · Google', 'rev.sampleNote': 'Sample reviews; they will be replaced by real Google reviews.',
+      'menu.sub': 'Remove one', 'rev.starsAria': '4.8 out of 5 stars', 'rev.aria': 'Customer reviews', 'rev.google': 'Google review', 'rev.five': '5 out of 5 stars', 'rev.prev': 'Previous review', 'rev.next': 'Next review', 'rev.sampleTag': 'Sample', 'rev.sampleText': 'A short, real review from a Google customer will go here.', 'rev.sampleBy': 'Review {n} of 5 · Google', 'rev.sampleNote': 'Sample reviews; they will be replaced by real Google reviews.',
       'hours.svtime': 'El Salvador time: {t}',
       'lang.aria': 'Switch language to Spanish',
       'hero.tag': 'Come, create and enjoy',
@@ -688,6 +688,14 @@
     };
     if ('onscrollend' in window) track.onscrollend = function () { clearTimeout(timer); settle(); };
     if (!box.dataset.rs) { box.dataset.rs = '1'; window.addEventListener('resize', function () { centerOn(n + nearest() % n); }, { passive: true }); }
+    /* Flechas de escritorio: avanzan una opinión; el salto infinito lo resuelve settle() */
+    [].forEach.call(box.querySelectorAll('.quotes__nav'), function (b) {
+      b.onclick = function () {
+        var i = nearest() + parseInt(b.getAttribute('data-dir'), 10), c = cards[i];
+        if (!c) return;
+        track.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2, behavior: reduceMQ.matches ? 'auto' : 'smooth' });
+      };
+    });
   }
 
   /* Volver al inicio: logo de la barra y enlace Inicio del menú lateral */

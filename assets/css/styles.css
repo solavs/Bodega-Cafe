@@ -1071,3 +1071,74 @@ main > section, .hero { overflow-x: clip; }
 /* Espacio visible de 16 px entre emblema y nombre (descuenta el margen interno de los SVG) */
 .hero__logo { --mw: clamp(112px, 30vw, 190px); }
 .hero__name { margin-top: calc(16px - var(--mw) * .03); }
+
+/* Flechas del carrusel de opiniones: solo existen en escritorio */
+.quotes__nav { display: none; }
+
+/* =====================================================================
+   v19 · ESCRITORIO (≥1024 px). Nada de este bloque toca la vista móvil.
+   ===================================================================== */
+@media (min-width: 1024px) {
+  /* Portada en dos columnas: logo a la izquierda; íconos, calificación y botones a la derecha */
+  .hero__inner {
+    width: min(100%, 68rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-areas: "logo ." "logo deco" "logo rating" "logo actions" "logo .";
+    column-gap: 4rem; align-items: center;
+  }
+  .hero__logo { grid-area: logo; }
+  .hero__deco { grid-area: deco; margin-top: 0; width: min(100%, 22rem); height: 72px; }
+  .rating { grid-area: rating; margin-top: .9rem; }
+  .hero__actions { grid-area: actions; margin-top: 1.4rem; width: min(100%, 28rem); }
+  .hero__name { width: clamp(320px, 30vw, 400px); }
+  .hero__bean { left: 28%; width: min(70vw, 760px); }
+
+  /* Franja: más baja, ya no llena la pantalla */
+  .band__media { height: clamp(300px, 40vh, 400px); }
+  .band__text { padding-bottom: 3rem; }
+
+  /* La experiencia: textos centrados y más anchos */
+  .exp__title, .exp__lead { text-align: center; margin-inline: auto; }
+  .exp__lead { max-width: 62ch; }
+  .gal__caption { text-align: center; }
+
+  /* Opiniones: título en una línea con la calificación a la par */
+  .reviews__inner {
+    grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 3rem;
+  }
+  .reviews__title { max-width: none; text-align: left; font-size: clamp(2.6rem, 3.6vw, 3.4rem); }
+  .score { margin-top: 0; }
+  .quotes { grid-column: 1 / -1; }
+
+  /* Una sola opinión grande, con flechas a los lados */
+  .quotes {
+    width: auto; margin: 2.75rem 0 0; justify-self: center;
+    display: grid; grid-template-columns: auto auto auto; grid-template-areas: "prev track next" "dots dots dots";
+    align-items: center; column-gap: 1.5rem;
+  }
+  .quotes__track {
+    grid-area: track; --cw: min(44rem, 62vw); width: var(--cw);
+    grid-auto-columns: var(--cw); gap: 3rem; padding-inline: 0; scroll-padding-inline: 0;
+  }
+  .quotes__dots { grid-area: dots; margin-top: .4rem; }
+  .quote { padding: 2.2rem 2.6rem 2.4rem; border-radius: 28px; gap: .8rem; }
+  .quote__by { font-size: 1.15rem; }
+  .quote .stars { --size: 20px; }
+  .quote__text { font-size: 1.85rem; line-height: 1.22; }
+  .quote::after { font-size: 7rem; right: 1.6rem; bottom: -1.4rem; }
+  .quotes__nav {
+    display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+    border: 1px solid rgba(245, 231, 222, .3); background: rgba(245, 231, 222, .06); color: var(--cream);
+    cursor: pointer; transition: background-color 180ms ease, border-color 180ms ease, transform 140ms var(--ease-out);
+  }
+  .quotes__nav--prev { grid-area: prev; }
+  .quotes__nav--next { grid-area: next; }
+  .quotes__nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .quotes__nav:hover { background: rgba(245, 231, 222, .14); border-color: rgba(245, 231, 222, .55); }
+  .quotes__nav:active { transform: scale(0.94); }
+  .quotes__nav:focus-visible { outline: 2px solid var(--star); outline-offset: 3px; }
+
+  /* Pie: más aire bajo la curva */
+  .foot { padding-top: 8rem; }
+}
