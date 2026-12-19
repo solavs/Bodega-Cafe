@@ -1324,3 +1324,11 @@ main > section, .hero { overflow-x: clip; }
   .topbar { gap: .5rem; }
   .topbar__brand { font-size: 1rem; gap: .4rem; }
 }
+
+/* ===== v29 · Escritorio: nombre y lema más chicos, con más aire bajo el menú ===== */
+@media (min-width: 1024px) {
+  .hero__name { width: clamp(270px, 23vw, 370px); }
+  .hero__tag { margin-top: .8rem; font-size: clamp(1.1rem, 1.25vw, 1.3rem); }
+  .rating { margin-top: 1.3rem; }
+  .hero { padding-top: calc(7rem + env(safe-area-inset-top, 0px)); padding-bottom: 5.5rem; }
+}
