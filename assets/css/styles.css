@@ -1338,3 +1338,9 @@ main > section, .hero { overflow-x: clip; }
   .hero__mark img { width: min(25vw, 37vh, 380px); }
   .hero__inner { column-gap: clamp(4.5rem, 8.5vw, 9rem); }
 }
+
+/* ===== v31 · Escritorio: franja «Como en casa» sin foto, solo el fondo oscuro y el texto ===== */
+@media (min-width: 1024px) {
+  .band__media { display: none; }
+  .band__text { padding: 3.25rem var(--gutter) 3.5rem; }
+}
