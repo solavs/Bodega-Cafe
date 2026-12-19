@@ -519,7 +519,7 @@
     topbar.classList.toggle('is-scrolled', y > 40);
     /* Parallax decorativo activo siempre, a pedido del negocio, aunque el equipo pida menos movimiento. */
     for (var i = 0; i < parallaxEls.length; i++) {
-      var el = parallaxEls[i], box = (el.closest('.band__media, .beat__img, .hero__mark') || el.parentElement).getBoundingClientRect();
+      var el = parallaxEls[i], box = (el.closest('.band__media, .beat__img, .hero__logo') || el.parentElement).getBoundingClientRect();
       if (box.bottom < -100 || box.top > vh + 100) continue;
       var speed = parseFloat(el.getAttribute('data-parallax')) || 0;
       var center = box.top + box.height / 2 - vh / 2;
