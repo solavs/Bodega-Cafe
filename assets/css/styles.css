@@ -932,3 +932,40 @@ main > section, .hero { overflow-x: clip; }
   .hero.is-in .deco-i--bean2 { animation-duration: 4s !important;   animation-delay: -1.2s !important; }
   .score.is-in .score__lever { animation-duration: 900ms !important; animation-delay: 400ms !important; }
 }
+
+/* ===== Ajustes v12: los íconos de la portada giran en círculos pequeños ===== */
+/* 1.º, 3.º y 5.º hacia la izquierda; 2.º y 4.º hacia la derecha. */
+@keyframes orbitL {
+  0.0% { translate: -0.0px -4.5px; }
+  12.5% { translate: -3.18px -3.18px; }
+  25.0% { translate: -4.5px -0.0px; }
+  37.5% { translate: -3.18px 3.18px; }
+  50.0% { translate: -0.0px 4.5px; }
+  62.5% { translate: 3.18px 3.18px; }
+  75.0% { translate: 4.5px 0.0px; }
+  87.5% { translate: 3.18px -3.18px; }
+  100.0% { translate: 0.0px -4.5px; }
+}
+@keyframes orbitR {
+  0.0% { translate: 0.0px -4.5px; }
+  12.5% { translate: 3.18px -3.18px; }
+  25.0% { translate: 4.5px -0.0px; }
+  37.5% { translate: 3.18px 3.18px; }
+  50.0% { translate: 0.0px 4.5px; }
+  62.5% { translate: -3.18px 3.18px; }
+  75.0% { translate: -4.5px 0.0px; }
+  87.5% { translate: -3.18px -3.18px; }
+  100.0% { translate: -0.0px -4.5px; }
+}
+.hero.is-in .deco-i--bean { animation: orbitL 6.4s linear -0.8s infinite; }
+.hero.is-in .deco-i--leaf { animation: orbitR 5.8s linear -2.1s infinite; }
+.hero.is-in .deco-i--cup { animation: orbitL 7s linear -1.4s infinite; }
+.hero.is-in .deco-i--leaf2 { animation: orbitR 6.2s linear -3.3s infinite; }
+.hero.is-in .deco-i--bean2 { animation: orbitL 6.6s linear -2.6s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero.is-in .deco-i--bean { animation-duration: 6.4s !important; animation-delay: -0.8s !important; }
+  .hero.is-in .deco-i--leaf { animation-duration: 5.8s !important; animation-delay: -2.1s !important; }
+  .hero.is-in .deco-i--cup { animation-duration: 7s !important; animation-delay: -1.4s !important; }
+  .hero.is-in .deco-i--leaf2 { animation-duration: 6.2s !important; animation-delay: -3.3s !important; }
+  .hero.is-in .deco-i--bean2 { animation-duration: 6.6s !important; animation-delay: -2.6s !important; }
+}
