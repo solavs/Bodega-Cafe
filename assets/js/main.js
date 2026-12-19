@@ -27,33 +27,27 @@
       'menu.empty': 'Pronto agregaremos productos en esta categoría.',
       'menu.house': 'De la casa',
       'exp.title': 'La experiencia',
-      'exp.lead': 'Su frase lo dice todo. Así se vive un rato en Bodega Café.',
-      'exp.w1': 'Ven', 'exp.t1': 'Sin prisa. Un paseo por El Carmen, una mesa y el primer sorbo del día.',
-      'exp.w2': 'Crea', 'exp.t2': 'Traiga su libreta, su proyecto o su plática pendiente. Aquí el tiempo rinde.',
-      'exp.w3': 'Disfruta', 'exp.t3': 'En familia, con amigos o a solas. Un buen café se comparte… o se queda todo para usted.',
+      'exp.lead': 'Un café de la mañana, una plática que se alarga o una tarde de trabajo con algo dulce al lado: en el Paseo El Carmen hay un rincón para eso.',
+      'exp.motto': 'Ven, crea y disfruta',
+      'exp.body': 'Llegue sin prisa, traiga su libreta o su plática pendiente y quédese el tiempo que quiera.',
       'rev.title': 'Lo que dicen sus clientes',
       'rev.src': 'Calificación en Google',
       'rev.body': 'Una calificación así se gana taza por taza. Lea las opiniones completas, tal como las escribieron sus clientes.',
       'rev.cta': 'Leer opiniones en Google',
       'order.title': 'Pida o reserve por WhatsApp',
-      'order.lead': 'Agregue productos desde el menú con el botón +, complete sus datos y le armamos el mensaje listo para enviar.',
-      'order.typeLabel': '¿Qué desea hacer?',
-      'order.pickup': 'Pedido para recoger', 'order.table': 'Reservar mesa', 'order.ask': 'Consulta',
+      'order.lead': 'Agregue productos desde el menú con el botón +, complete sus datos y le armamos el mensaje listo para enviar. Lo tendremos listo para cuando llegue.',
       'order.cart': 'Su pedido',
       'order.empty': 'Aún no ha agregado productos. Puede hacerlo desde el menú.',
       'order.total': 'Total aproximado',
       'order.name': 'Su nombre', 'order.nameErr': 'Escriba su nombre para saber a quién atender.',
       'order.people': 'Personas', 'order.when': 'Día y hora', 'order.whenPh': 'Ej.: sábado, 4 p.m.',
-      'order.note': 'Nota (opcional)', 'order.notePh': 'Ej.: leche deslactosada, sin azúcar…',
+      'order.note': 'Nota', 'order.peopleErr': 'Indique cuántas personas.', 'order.whenErr': 'Indique el día y la hora.', 'order.noteErr': 'Escriba una nota (por ejemplo, «ninguna»).', 'order.notePh': 'Ej.: leche deslactosada, sin azúcar…',
       'order.preview': 'Así se verá su mensaje',
       'order.send': 'Enviar por WhatsApp',
       'order.less': 'Quitar uno', 'order.more': 'Agregar uno',
       'visit.title': 'Cómo llegar',
-      'visit.s1': 'Llegue al centro de Santa Tecla y busque el Paseo El Carmen, la calle peatonal junto a la Iglesia El Carmen.',
-      'visit.s2': 'Camine por el paseo hasta Plaza Castellar.',
-      'visit.s3': 'Busque el local #9: ahí le espera su cafecito.',
       'visit.tip': 'Consejo: los fines de semana el paseo se llena; si viene en carro, llegue con tiempo para parquear.',
-      'visit.apple': 'Mapas de Apple',
+      
       'hours.title': 'Horario', 'hours.caption': 'Horario de atención',
       'hours.today': 'Hoy', 'hours.closed': 'Cerrado',
       'hours.openUntil': 'Abierto ahora · cierra a las {t}',
@@ -66,9 +60,7 @@
       'fab.aria': 'Escribir por WhatsApp',
       'msg.hello': '¡Hola, Bodega Café! Le escribe {n}.',
       'msg.helloAnon': '¡Hola, Bodega Café!',
-      'msg.pickup': 'Quisiera hacer un pedido para recoger.',
-      'msg.table': 'Quisiera reservar una mesa.',
-      'msg.ask': 'Tengo una consulta.',
+      'msg.intro': 'Quisiera hacer un pedido; llegaré al local.',
       'msg.order': 'Pedido:', 'msg.total': 'Total aproximado: {t}',
       'msg.people': 'Personas: {p}', 'msg.when': 'Día y hora: {w}', 'msg.note': 'Nota: {x}',
       'msg.thanks': '¡Muchas gracias!',
@@ -92,33 +84,27 @@
       'menu.empty': 'Items for this category are coming soon.',
       'menu.house': 'House special',
       'exp.title': 'The experience',
-      'exp.lead': 'Their motto says it all. This is what an afternoon at Bodega Café feels like.',
-      'exp.w1': 'Come', 'exp.t1': 'No rush. A stroll down El Carmen, a table and the first sip of the day.',
-      'exp.w2': 'Create', 'exp.t2': 'Bring your notebook, your project or that long-overdue chat. Time goes further here.',
-      'exp.w3': 'Enjoy', 'exp.t3': 'With family, with friends or on your own. Good coffee is for sharing… or keeping all to yourself.',
+      'exp.lead': 'A morning coffee, a chat that runs long or an afternoon of work with something sweet on the side: on Paseo El Carmen there is a corner for that.',
+      'exp.motto': 'Come, create and enjoy',
+      'exp.body': 'Arrive with no rush, bring your notebook or that long-overdue chat, and stay as long as you like.',
       'rev.title': 'What customers say',
       'rev.src': 'Google rating',
       'rev.body': 'A rating like this is earned one cup at a time. Read the full reviews, exactly as customers wrote them.',
       'rev.cta': 'Read reviews on Google',
       'order.title': 'Order or book on WhatsApp',
-      'order.lead': 'Add items from the menu with the + button, fill in your details and we will put the message together, ready to send.',
-      'order.typeLabel': 'What would you like to do?',
-      'order.pickup': 'Pick-up order', 'order.table': 'Book a table', 'order.ask': 'Ask a question',
+      'order.lead': 'Add items from the menu with the + button, fill in your details and we will put the message together, ready to send. It will be ready when you arrive.',
       'order.cart': 'Your order',
       'order.empty': 'You haven’t added anything yet. You can do it from the menu.',
       'order.total': 'Approximate total',
       'order.name': 'Your name', 'order.nameErr': 'Please enter your name so we know who to look after.',
       'order.people': 'People', 'order.when': 'Day and time', 'order.whenPh': 'e.g. Saturday, 4 p.m.',
-      'order.note': 'Note (optional)', 'order.notePh': 'e.g. lactose-free milk, no sugar…',
+      'order.note': 'Note', 'order.peopleErr': 'Tell us how many people.', 'order.whenErr': 'Tell us the day and time.', 'order.noteErr': 'Write a note (for example, “none”).', 'order.notePh': 'e.g. lactose-free milk, no sugar…',
       'order.preview': 'Your message will look like this',
       'order.send': 'Send on WhatsApp',
       'order.less': 'Remove one', 'order.more': 'Add one',
       'visit.title': 'Getting here',
-      'visit.s1': 'Head to downtown Santa Tecla and find Paseo El Carmen, the pedestrian street by El Carmen Church.',
-      'visit.s2': 'Walk along the paseo to Plaza Castellar.',
-      'visit.s3': 'Look for unit #9: your coffee is waiting.',
       'visit.tip': 'Tip: the paseo gets busy on weekends; if you drive, allow extra time to park.',
-      'visit.apple': 'Apple Maps',
+      
       'hours.title': 'Opening hours', 'hours.caption': 'Opening hours',
       'hours.today': 'Today', 'hours.closed': 'Closed',
       'hours.openUntil': 'Open now · closes at {t}',
@@ -131,9 +117,7 @@
       'fab.aria': 'Message us on WhatsApp',
       'msg.hello': 'Hi, Bodega Café! This is {n}.',
       'msg.helloAnon': 'Hi, Bodega Café!',
-      'msg.pickup': 'I’d like to place a pick-up order.',
-      'msg.table': 'I’d like to book a table.',
-      'msg.ask': 'I have a question.',
+      'msg.intro': 'I’d like to place an order; I’ll come to the café.',
       'msg.order': 'Order:', 'msg.total': 'Approximate total: {t}',
       'msg.people': 'People: {p}', 'msg.when': 'Day and time: {w}', 'msg.note': 'Note: {x}',
       'msg.thanks': 'Thank you!',
@@ -225,8 +209,8 @@
   function renderMenu() {
     var chips = '', html = '';
     MENU.forEach(function (c) {
-      chips += '<button class="chip" type="button" data-cat="' + c.id + '" title="' + esc(c[lang]) + '">' + esc(c[lang]) + '</button>';
-      html += '<section class="cat" id="cat-' + c.id + '" aria-labelledby="h-' + c.id + '">' +
+      chips += '<button class="chip" type="button" role="tab" id="tab-' + c.id + '" aria-controls="cat-' + c.id + '" data-cat="' + c.id + '" title="' + esc(c[lang]) + '">' + esc(c[lang]) + '</button>';
+      html += '<section class="cat" role="tabpanel" id="cat-' + c.id + '" aria-labelledby="h-' + c.id + '" tabindex="-1">' +
         '<div class="cat__head"><span class="cat__bean">' + BEAN + '</span><h3 class="cat__title" id="h-' + c.id + '">' + esc(c[lang]) + '</h3></div>';
       if (!c.items.length) {
         html += '<p class="empty-cat">' + esc(t('menu.empty')) + '</p>';
@@ -252,42 +236,55 @@
     });
     catsTrack.innerHTML = chips;
     menuList.innerHTML = html;
-    setActiveChip(activeCat || (MENU[0] && MENU[0].id), false);
-    observeCats();
+    var keep = activeCat && MENU.some(function (c) { return c.id === activeCat; }) ? activeCat : (MENU[0] && MENU[0].id);
+    showCat(keep, false);
   }
 
-  /* Chips: tocar lleva a la categoría; el scroll actualiza el chip activo */
-  var activeCat = null, catIO = null, chipScrollLock = 0;
-  function setActiveChip(id, scrollChip) {
+  /* Pestañas: solo se muestra la categoría elegida */
+  var activeCat = null;
+  function showCat(id, fromUser) {
+    if (!id) return;
+    var changed = activeCat !== id;
     activeCat = id;
-    var chips = catsTrack.querySelectorAll('.chip');
-    chips.forEach(function (ch) {
+    catsTrack.querySelectorAll('.chip').forEach(function (ch) {
       var on = ch.getAttribute('data-cat') === id;
-      if (on) ch.setAttribute('aria-current', 'true'); else ch.removeAttribute('aria-current');
-      if (on && scrollChip) {
-        var tr = catsTrack, left = ch.offsetLeft - (tr.clientWidth - ch.offsetWidth) / 2;
-        tr.scrollTo({ left: left, behavior: reduceMQ.matches ? 'auto' : 'smooth' });
+      ch.setAttribute('aria-selected', on ? 'true' : 'false');
+      ch.tabIndex = on ? 0 : -1;
+      if (on) { ch.setAttribute('aria-current', 'true'); } else { ch.removeAttribute('aria-current'); }
+      if (on && fromUser) {
+        var left = ch.offsetLeft - (catsTrack.clientWidth - ch.offsetWidth) / 2;
+        catsTrack.scrollTo({ left: left, behavior: reduceMQ.matches ? 'auto' : 'smooth' });
       }
     });
+    menuList.querySelectorAll('.cat').forEach(function (sec) {
+      var on = sec.id === 'cat-' + id;
+      sec.hidden = !on;
+      if (on && fromUser && changed) {
+        sec.classList.remove('is-entering'); void sec.offsetWidth; sec.classList.add('is-entering');
+      }
+    });
+    if (fromUser) {
+      /* Si el usuario venía más abajo, sube al inicio de la lista para ver la categoría desde arriba */
+      var barH = document.getElementById('cats').getBoundingClientRect().bottom;
+      var top = menuList.getBoundingClientRect().top;
+      if (top < barH) window.scrollTo({ top: window.scrollY + top - barH - 8, behavior: 'auto' });
+    }
   }
   catsTrack.addEventListener('click', function (e) {
     var ch = e.target.closest('.chip'); if (!ch) return;
-    var id = ch.getAttribute('data-cat'), sec = document.getElementById('cat-' + id);
-    setActiveChip(id, true);
-    chipScrollLock = Date.now() + 700;
-    if (sec) sec.scrollIntoView({ behavior: reduceMQ.matches ? 'auto' : 'smooth', block: 'start' });
+    showCat(ch.getAttribute('data-cat'), true);
   });
-  function observeCats() {
-    if (catIO) catIO.disconnect();
-    if (!('IntersectionObserver' in window)) return;
-    catIO = new IntersectionObserver(function (entries) {
-      if (Date.now() < chipScrollLock) return;
-      entries.forEach(function (en) {
-        if (en.isIntersecting) setActiveChip(en.target.id.replace('cat-', ''), true);
-      });
-    }, { rootMargin: '-35% 0px -60% 0px' });
-    menuList.querySelectorAll('.cat').forEach(function (s) { catIO.observe(s); });
-  }
+  catsTrack.addEventListener('keydown', function (e) {
+    var keys = { ArrowRight: 1, ArrowLeft: -1, Home: 'first', End: 'last' };
+    if (!(e.key in keys)) return;
+    e.preventDefault();
+    var chips = [].slice.call(catsTrack.querySelectorAll('.chip'));
+    var i = chips.findIndex(function (c) { return c.getAttribute('data-cat') === activeCat; });
+    var k = keys[e.key];
+    var n = k === 'first' ? 0 : k === 'last' ? chips.length - 1 : (i + k + chips.length) % chips.length;
+    showCat(chips[n].getAttribute('data-cat'), true);
+    chips[n].focus();
+  });
 
   /* ------------------------------------------------------------------
      Pedido
@@ -347,13 +344,12 @@
   function buildMessage() {
     var fd = new FormData(form);
     var name = (fd.get('name') || '').toString().trim();
-    var type = fd.get('type') || 'pickup';
     var people = (fd.get('people') || '').toString().trim();
     var when = (fd.get('when') || '').toString().trim();
     var note = (fd.get('note') || '').toString().trim();
     var lines = [];
     lines.push(name ? fmt(t('msg.hello'), { n: name }) : t('msg.helloAnon'));
-    lines.push(t('msg.' + type));
+    lines.push(t('msg.intro'));
     var list = cartEntries();
     if (list.length) {
       var total = 0;
@@ -362,7 +358,7 @@
       lines.push(fmt(t('msg.total'), { t: money(total) }));
     }
     var extra = [];
-    if (type === 'table' && people) extra.push(fmt(t('msg.people'), { p: people }));
+    if (people) extra.push(fmt(t('msg.people'), { p: people }));
     if (when) extra.push(fmt(t('msg.when'), { w: when }));
     if (note) extra.push(fmt(t('msg.note'), { x: note }));
     if (extra.length) lines.push(''), lines.push.apply(lines, extra);
@@ -370,24 +366,31 @@
     return lines.join('\n');
   }
   function updatePreview() { preview.textContent = buildMessage(); }
-  function syncPeople() {
-    var isTable = form.querySelector('input[name="type"]:checked').value === 'table';
-    document.getElementById('fPeople').closest('.field').hidden = !isTable;
+  var REQUIRED = ['fName', 'fPeople', 'fWhen', 'fNote'];
+  function isValid(el) {
+    var v = el.value.trim();
+    if (el.type === 'number') return v !== '' && Number(v) >= 1 && Number(v) <= 30;
+    return v.length > 0;
+  }
+  function setError(el, bad) {
+    var f = el.closest('.field');
+    f.classList.toggle('has-error', bad);
+    if (bad) { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', el.id + 'Err'); }
+    else { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
   }
   form.addEventListener('input', function (e) {
-    if (e.target.name === 'name' && e.target.value.trim()) e.target.closest('.field').classList.remove('has-error');
-    syncPeople(); updatePreview();
+    if (REQUIRED.indexOf(e.target.id) > -1 && e.target.closest('.field').classList.contains('has-error') && isValid(e.target)) setError(e.target, false);
+    updatePreview();
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var nameEl = document.getElementById('fName');
-    if (!nameEl.value.trim()) {
-      var f = nameEl.closest('.field'); f.classList.add('has-error');
-      nameEl.setAttribute('aria-describedby', 'fNameErr'); nameEl.setAttribute('aria-invalid', 'true');
-      nameEl.focus();
-      return;
-    }
-    nameEl.removeAttribute('aria-invalid');
+    var firstBad = null;
+    REQUIRED.forEach(function (id) {
+      var el = document.getElementById(id), bad = !isValid(el);
+      setError(el, bad);
+      if (bad && !firstBad) firstBad = el;
+    });
+    if (firstBad) { firstBad.focus(); return; }
     var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(buildMessage());
     window.open(url, '_blank', 'noopener');
   });
@@ -503,6 +506,5 @@
 
   /* Inicio */
   applyLang(false);
-  syncPeople();
   frame();
 })();

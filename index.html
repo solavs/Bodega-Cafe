@@ -98,46 +98,35 @@
     </p>
   </div>
   <nav class="cats" id="cats" aria-label="Categorías del menú" data-i18n-aria="menu.catsAria">
-    <div class="cats__track" id="catsTrack"></div>
+    <div class="cats__track" id="catsTrack" role="tablist" aria-label="Categorías del menú"></div>
   </nav>
-  <div class="wrap" id="menuList" aria-live="polite"></div>
+  <div class="wrap" id="menuList"></div>
 </section>
 
 <!-- 4 · La experiencia -->
 <section class="exp" id="experiencia" aria-labelledby="exp-title">
   <div class="wrap">
-    <h2 id="exp-title" class="sec-title reveal" data-i18n="exp.title">La experiencia</h2>
-    <p class="sec-lead reveal" data-i18n="exp.lead">Su frase lo dice todo. Así se vive un rato en Bodega Café.</p>
+    <h2 id="exp-title" class="exp__title reveal" data-i18n="exp.title">La experiencia</h2>
+    <p class="exp__lead reveal" data-i18n="exp.lead">Un café de la mañana, una plática que se alarga o una tarde de trabajo con algo dulce al lado: en el Paseo El Carmen hay un rincón para eso.</p>
+    <div class="gal reveal">
+      <figure class="gal__item gal__item--a">
+        <picture><source srcset="assets/img/galeria-1-480.webp 480w, assets/img/galeria-1-960.webp 960w" sizes="(min-width: 900px) 40vw, 66vw" type="image/webp"><img src="assets/img/galeria-1-960.webp" alt="Amigos brindando con tazas de café" loading="lazy" decoding="async" width="960" height="768"></picture>
+      </figure>
+      <figure class="gal__item gal__item--b">
+        <picture><source srcset="assets/img/galeria-2-480.webp 480w, assets/img/galeria-2-960.webp 960w" sizes="(min-width: 900px) 20vw, 34vw" type="image/webp"><img src="assets/img/galeria-2-960.webp" alt="Tazas de latte entre plantas" loading="lazy" decoding="async" width="960" height="768"></picture>
+      </figure>
+      <figure class="gal__item gal__item--c">
+        <picture><source srcset="assets/img/galeria-3-480.webp 480w, assets/img/galeria-3-960.webp 960w" sizes="(min-width: 900px) 20vw, 34vw" type="image/webp"><img src="assets/img/galeria-3-960.webp" alt="Salón con mesas de madera" loading="lazy" decoding="async" width="960" height="768"></picture>
+      </figure>
+      <figure class="gal__item gal__item--d">
+        <picture><source srcset="assets/img/galeria-4-480.webp 480w, assets/img/galeria-4-960.webp 960w" sizes="(min-width: 900px) 40vw, 100vw" type="image/webp"><img src="assets/img/galeria-4-960.webp" alt="Mesas al aire libre en una calle peatonal" loading="lazy" decoding="async" width="960" height="768"></picture>
+      </figure>
+      <div class="gal__caption">
+        <h3 class="gal__motto" data-i18n="exp.motto">Ven, crea y disfruta</h3>
+        <p data-i18n="exp.body">Llegue sin prisa, traiga su libreta o su plática pendiente y quédese el tiempo que quiera.</p>
+      </div>
+    </div>
   </div>
-  <ol class="beats">
-    <li class="beat reveal">
-      <figure class="beat__img">
-        <picture><source srcset="assets/img/paseo-640.webp 640w, assets/img/paseo-1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" type="image/webp"><img data-parallax="0.08" src="assets/img/paseo-1280.webp" alt="Mesas al aire libre en una calle peatonal" loading="lazy" width="1280" height="853"></picture>
-      </figure>
-      <div class="beat__txt">
-        <h3><span class="beat__word" data-i18n="exp.w1">Ven</span></h3>
-        <p data-i18n="exp.t1">Sin prisa. Un paseo por El Carmen, una mesa y el primer sorbo del día.</p>
-      </div>
-    </li>
-    <li class="beat beat--flip reveal">
-      <figure class="beat__img">
-        <picture><source srcset="assets/img/madera-640.webp 640w, assets/img/madera-1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" type="image/webp"><img data-parallax="0.08" src="assets/img/madera-1280.webp" alt="Salón de café con mesas de madera" loading="lazy" width="1280" height="853"></picture>
-      </figure>
-      <div class="beat__txt">
-        <h3><span class="beat__word" data-i18n="exp.w2">Crea</span></h3>
-        <p data-i18n="exp.t2">Traiga su libreta, su proyecto o su plática pendiente. Aquí el tiempo rinde.</p>
-      </div>
-    </li>
-    <li class="beat reveal">
-      <figure class="beat__img">
-        <picture><source srcset="assets/img/amigos-640.webp 640w, assets/img/amigos-1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" type="image/webp"><img data-parallax="0.08" src="assets/img/amigos-1280.webp" alt="Amigos brindando con tazas de café" loading="lazy" width="1280" height="853"></picture>
-      </figure>
-      <div class="beat__txt">
-        <h3><span class="beat__word" data-i18n="exp.w3">Disfruta</span></h3>
-        <p data-i18n="exp.t3">En familia, con amigos o a solas. Un buen café se comparte… o se queda todo para usted.</p>
-      </div>
-    </li>
-  </ol>
 </section>
 
 <!-- 5 · Opiniones -->
@@ -165,16 +154,9 @@
   <div class="wrap order__grid">
     <div class="reveal">
       <h2 id="order-title" class="sec-title" data-i18n="order.title">Pida o reserve por WhatsApp</h2>
-      <p class="sec-lead" data-i18n="order.lead">Agregue productos desde el menú con el botón +, complete sus datos y le armamos el mensaje listo para enviar.</p>
+      <p class="sec-lead" data-i18n="order.lead">Agregue productos desde el menú con el botón +, complete sus datos y le armamos el mensaje listo para enviar. Lo tendremos listo para cuando llegue.</p>
     </div>
     <form class="form reveal" id="orderForm" novalidate>
-      <fieldset class="seg">
-        <legend data-i18n="order.typeLabel">¿Qué desea hacer?</legend>
-        <label><input type="radio" name="type" value="pickup" checked><span data-i18n="order.pickup">Pedido para recoger</span></label>
-        <label><input type="radio" name="type" value="table"><span data-i18n="order.table">Reservar mesa</span></label>
-        <label><input type="radio" name="type" value="ask"><span data-i18n="order.ask">Consulta</span></label>
-      </fieldset>
-
       <div class="cart" id="cart">
         <p class="cart__title" data-i18n="order.cart">Su pedido</p>
         <ul class="cart__list" id="cartList"></ul>
@@ -190,16 +172,19 @@
       <div class="field-row">
         <div class="field">
           <label for="fPeople" data-i18n="order.people">Personas</label>
-          <input id="fPeople" name="people" type="number" inputmode="numeric" min="1" max="30" value="2">
+          <input id="fPeople" name="people" type="number" inputmode="numeric" min="1" max="30" value="2" required>
+          <p class="field__err" id="fPeopleErr" data-i18n="order.peopleErr">Indique cuántas personas.</p>
         </div>
         <div class="field">
           <label for="fWhen" data-i18n="order.when">Día y hora</label>
-          <input id="fWhen" name="when" type="text" maxlength="40" data-i18n-ph="order.whenPh" placeholder="Ej.: sábado, 4 p.m.">
+          <input id="fWhen" name="when" type="text" maxlength="40" data-i18n-ph="order.whenPh" placeholder="Ej.: sábado, 4 p.m." required>
+          <p class="field__err" id="fWhenErr" data-i18n="order.whenErr">Indique el día y la hora.</p>
         </div>
       </div>
       <div class="field">
-        <label for="fNote" data-i18n="order.note">Nota (opcional)</label>
-        <textarea id="fNote" name="note" rows="2" maxlength="300" data-i18n-ph="order.notePh" placeholder="Ej.: leche deslactosada, sin azúcar…"></textarea>
+        <label for="fNote" data-i18n="order.note">Nota</label>
+        <textarea id="fNote" name="note" rows="2" maxlength="300" data-i18n-ph="order.notePh" placeholder="Ej.: leche deslactosada, sin azúcar…" required></textarea>
+        <p class="field__err" id="fNoteErr" data-i18n="order.noteErr">Escriba una nota (por ejemplo, «ninguna»).</p>
       </div>
 
       <div class="preview">
@@ -219,25 +204,11 @@
   <div class="wrap">
     <h2 id="visit-title" class="sec-title reveal" data-i18n="visit.title">Cómo llegar</h2>
     <p class="address reveal">Plaza Castellar, P.º El Carmen, <span style="white-space:nowrap">local #9</span><br>Santa Tecla, La Libertad</p>
-    <ol class="route reveal">
-      <li><span class="route__dot" aria-hidden="true"></span><p data-i18n="visit.s1">Llegue al centro de Santa Tecla y busque el Paseo El Carmen, la calle peatonal junto a la Iglesia El Carmen.</p></li>
-      <li><span class="route__dot" aria-hidden="true"></span><p data-i18n="visit.s2">Camine por el paseo hasta Plaza Castellar.</p></li>
-      <li><span class="route__dot route__dot--end" aria-hidden="true"></span><p data-i18n="visit.s3">Busque el local #9: ahí le espera su cafecito.</p></li>
-    </ol>
     <p class="tip reveal" data-i18n="visit.tip">Consejo: los fines de semana el paseo se llena; si viene en carro, llegue con tiempo para parquear.</p>
     <div class="maps reveal">
-      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bodega+Caf%C3%A9+Santa+Tecla" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
-        <span>Google Maps</span>
-      </a>
-      <a class="map-btn" href="https://waze.com/ul?q=Bodega%20Caf%C3%A9%20Santa%20Tecla&amp;navigate=yes" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5 0 9 3.4 9 7.8 0 2.7-1.6 4.6-3.5 5.6a2 2 0 0 1-3.8.9h-2.6a2 2 0 0 1-3.9-.6C5 16 3.4 14.4 3.2 12.4 4 12 4 11 4 10.5 4 6.5 7.6 3 12 3Zm-2.5 5.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm5 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm-5.3 3.8a.6.6 0 0 0-.4 1 4.2 4.2 0 0 0 6.4 0 .6.6 0 0 0-.9-.8 3 3 0 0 1-4.6 0 .6.6 0 0 0-.5-.2Z"/></svg>
-        <span>Waze</span>
-      </a>
-      <a class="map-btn" href="https://maps.apple.com/?q=Bodega%20Caf%C3%A9%20Santa%20Tecla" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5a4.3 4.3 0 0 0-3.4-1.8c-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.1-.1 1.6-.8 3-.8s1.8.8 3 .7c1.3 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.6ZM14.2 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3Z"/></svg>
-        <span data-i18n="visit.apple">Mapas de Apple</span>
-      </a>
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bodega+Caf%C3%A9+Santa+Tecla" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1A73E8" d="M14.5 2.4A7 7 0 0 0 6.6 4.6L10 7.5a3 3 0 0 1 4.6.4l3.4-2.8a7 7 0 0 0-3.5-2.7Z"/><path fill="#EA4335" d="M6.6 4.6A7 7 0 0 0 5 9c0 1.4.4 2.7 1 3.9l4.1-4.6A3 3 0 0 1 10 7.5Z"/><path fill="#4285F4" d="M12 12a3 3 0 0 1-2-.8L6 12.9C7.7 16.5 12 22 12 22s3.2-4 5.3-7.9L14.4 11A3 3 0 0 1 12 12Z"/><path fill="#FBBC04" d="M10.1 8.3 6 12.9c.4.9 1 1.8 1.6 2.7L14.4 11a3 3 0 0 0-4.3-2.7Z"/><path fill="#34A853" d="M14.6 7.9a3 3 0 0 1-.2 3.1l2.9 3.1C18.2 12.3 19 10.5 19 9a7 7 0 0 0-1-3.9Z"/></svg><span>Google Maps</span></a>
+      <a class="map-btn" href="https://waze.com/ul?q=Bodega%20Caf%C3%A9%20Santa%20Tecla&amp;navigate=yes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#33CCFF" d="M12 3c5 0 9 3.4 9 7.8 0 2.7-1.6 4.6-3.5 5.6a2 2 0 0 1-3.8.9h-2.6a2 2 0 0 1-3.9-.6C5 16 3.4 14.4 3.2 12.4 4 12 4 11 4 10.5 4 6.5 7.6 3 12 3Z"/><path fill="#fff" d="M12 4.4c4.2 0 7.6 2.8 7.6 6.4 0 2.1-1.2 3.6-2.8 4.4a2 2 0 0 0-3.4.7h-2.8a2 2 0 0 0-3.5-.3c-1-.5-1.8-1.3-2.2-2.5.9-.6 1-1.6 1-2.6 0-3.3 2.9-6.1 6.1-6.1Z"/><circle cx="9.6" cy="9.6" r="1" fill="#0A0A0A"/><circle cx="14.6" cy="9.6" r="1" fill="#0A0A0A"/><path fill="none" stroke="#0A0A0A" stroke-width="1.2" stroke-linecap="round" d="M9.4 12.4a3.6 3.6 0 0 0 5.4 0"/><circle cx="8.4" cy="17.6" r="1.4" fill="#0A0A0A"/><circle cx="15.4" cy="17.6" r="1.4" fill="#0A0A0A"/></svg><span>Waze</span></a>
+      <a class="map-btn" href="https://maps.apple.com/?q=Bodega%20Caf%C3%A9%20Santa%20Tecla" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="amg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FD27A"/><stop offset=".55" stop-color="#F6E9B8"/><stop offset="1" stop-color="#7EC2F5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" fill="url(#amg)"/><path d="M4 16 20 6" stroke="#fff" stroke-width="2.4"/><path d="M9 2v20" stroke="#F7C04A" stroke-width="2"/><path d="m12.2 9.2 4.4-2-2 4.4-.6-1.8Z" fill="#1A73E8"/><circle cx="14" cy="9" r="3.6" fill="none" stroke="#1A73E8" stroke-width="1.4"/></svg><span>Apple Maps</span></a>
     </div>
   </div>
 </section>
@@ -268,9 +239,9 @@
       </div>
     </div>
     <ul class="social" aria-label="Redes sociales">
-      <li><a href="https://www.instagram.com/bodegacafe.sv/" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a href="https://www.facebook.com/bodegacafe.sv" target="_blank" rel="noopener">Facebook</a></li>
-      <li><a href="https://www.tiktok.com/@bodegacafe.sv" target="_blank" rel="noopener">TikTok</a></li>
+      <li><a href="https://www.instagram.com/bodegacafe.sv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a></li>
+      <li><a href="https://www.facebook.com/bodegacafe.sv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg><span>Facebook</span></a></li>
+      <li><a href="https://www.tiktok.com/@bodegacafe.sv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2c.3 2.4 1.7 3.9 4.1 4.1v3.5a7.6 7.6 0 0 1-4.1-1.2v6.6a6.4 6.4 0 1 1-6.4-6.4c.3 0 .6 0 .9.1v3.6a2.9 2.9 0 1 0 2 2.7V2h3.5Z"/></svg><span>TikTok</span></a></li>
     </ul>
     <div class="credits">
       <p data-i18n="foot.photos">Fotos ilustrativas de Unsplash (Licencia Unsplash); se reemplazan por fotos propias del local.</p>
