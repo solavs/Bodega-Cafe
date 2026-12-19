@@ -882,3 +882,29 @@ main > section, .hero { overflow-x: clip; }
 .hours__table th { white-space: nowrap; }
 .hours__table td { white-space: nowrap; }
 .hours__table tr.is-today th::after { display: table; margin: .35rem 0 0; }
+
+/* ===== Ajustes v9 ===== */
+/* Talleres: fondo propio y menos aire arriba */
+.hours { padding-bottom: 3rem; }
+.workshop { background: var(--cream-3); padding: 3.5rem 0 4.5rem; }
+.foot .fields--top { fill: var(--cream-3); }
+.ws__kit { background: var(--cream); }
+
+/* Opiniones: menos aire arriba */
+.reviews { padding-top: 3.25rem; }
+
+/* El recuadro del 4.8 como tostadora: palanca a un lado y patitas */
+.score { position: relative; margin-bottom: 10px; padding-right: 2.6rem; padding-left: 2.6rem; }
+.score::before { /* ranura de la palanca */
+  content: ""; position: absolute; right: 14px; top: 26%; width: 5px; height: 46%;
+  border-radius: 999px; background: rgba(245, 231, 222, .2);
+}
+.score__lever { /* palanca */
+  position: absolute; right: -15px; top: 30%; width: 34px; height: 10px; border-radius: 999px;
+  background: var(--caramel); box-shadow: 0 2px 0 rgba(0, 0, 0, .25);
+}
+.score.is-in .score__lever { animation: lever 900ms var(--ease-out) 400ms both; }
+@keyframes lever { 0% { transform: none; } 35% { transform: translateY(30px); } 70% { transform: translateY(30px); } 100% { transform: none; } }
+.score__feet { position: absolute; left: 18%; right: 18%; bottom: -9px; height: 9px; display: flex; justify-content: space-between; pointer-events: none; }
+.score__feet::before, .score__feet::after { content: ""; width: 22px; height: 9px; border-radius: 0 0 6px 6px; background: rgba(245, 231, 222, .2); }
+@media (prefers-reduced-motion: reduce) { .score.is-in .score__lever { animation: none; } }
