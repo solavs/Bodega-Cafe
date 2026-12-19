@@ -52,7 +52,7 @@
       'visit.tip': 'Consejo: los fines de semana el paseo se llena; si viene en carro, llegue con tiempo para parquear.',
       
       'hours.title': 'Horario', 'hours.caption': 'Horario de atención',
-      'hours.today': 'Hoy', 'hours.closed': 'Cerrado',
+      'hours.today': 'Hoy', 'hours.closed': 'Cerrado', 'foot.contact': 'Contacto', 'foot.callHint': 'Toque el número para llamar.',
       'hours.openUntil': 'Abierto ahora · cierra a las {t}',
       'hours.opensAt': 'Cerrado ahora · abre {d} a las {t}',
       'hours.todayWord': 'hoy', 'hours.tomorrow': 'mañana',
@@ -112,7 +112,7 @@
       'visit.tip': 'Tip: the paseo gets busy on weekends; if you drive, allow extra time to park.',
       
       'hours.title': 'Opening hours', 'hours.caption': 'Opening hours',
-      'hours.today': 'Today', 'hours.closed': 'Closed',
+      'hours.today': 'Today', 'hours.closed': 'Closed', 'foot.contact': 'Contact', 'foot.callHint': 'Tap the number to call.',
       'hours.openUntil': 'Open now · closes at {t}',
       'hours.opensAt': 'Closed now · opens {d} at {t}',
       'hours.todayWord': 'today', 'hours.tomorrow': 'tomorrow',
@@ -458,9 +458,11 @@
   function clock(H, M) { var p = H >= 12 ? 'p.m.' : 'a.m.'; return (H % 12 || 12) + ':' + (M < 10 ? '0' : '') + M + ' ' + p; }
   function renderHours() {
     var now = svNow(), tb = document.querySelector('#hoursTable tbody'), rows = '';
-    [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
-      var r = HOURS[d], today = d === now.day;
-      var name = DAYS[lang][d]; name = name.charAt(0).toUpperCase() + name.slice(1);
+    var cap = function (d) { var n = DAYS[lang][d]; return n.charAt(0).toUpperCase() + n.slice(1); };
+    [[1, 4], [5, 6], [0, 0]].forEach(function (g) {
+      var d = g[0], r = HOURS[d];
+      var today = g[0] <= g[1] ? (now.day >= g[0] && now.day <= g[1]) : now.day === g[0];
+      var name = g[0] === g[1] ? cap(g[0]) : cap(g[0]) + ' – ' + cap(g[1]);
       rows += '<tr' + (today ? ' class="is-today" ' : ' ') + '><th scope="row"' + (today ? ' data-today="' + esc(t('hours.today')) + '"' : '') + '>' + name + '</th>' +
         '<td' + (r ? '' : ' class="closed"') + '>' + (r ? hh(r[0]) + ' – ' + hh(r[1]) : esc(t('hours.closed'))) + '</td></tr>';
     });
@@ -588,7 +590,8 @@
       e.preventDefault();
       var target = document.querySelector(a.getAttribute('href'));
       drawer.classList.remove('is-closing'); drawer.close(); menuBtn.setAttribute('aria-expanded', 'false');
-      if (target) target.scrollIntoView({ behavior: reduceMQ.matches ? 'auto' : 'smooth', block: 'start' });
+      if (a.getAttribute('href') === '#inicio') toTop();
+      else if (target) target.scrollIntoView({ behavior: reduceMQ.matches ? 'auto' : 'smooth', block: 'start' });
     });
   });
 
@@ -686,6 +689,10 @@
     if ('onscrollend' in window) track.onscrollend = function () { clearTimeout(timer); settle(); };
     if (!box.dataset.rs) { box.dataset.rs = '1'; window.addEventListener('resize', function () { centerOn(n + nearest() % n); }, { passive: true }); }
   }
+
+  /* Volver al inicio: logo de la barra y enlace Inicio del menú lateral */
+  function toTop() { window.scrollTo({ top: 0, behavior: reduceMQ.matches ? 'auto' : 'smooth' }); }
+  document.querySelector('.topbar__brand').addEventListener('click', function (e) { e.preventDefault(); toTop(); });
 
   applyLang(false);
   updateFades();

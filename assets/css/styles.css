@@ -856,3 +856,29 @@ main > section, .hero { overflow-x: clip; }
   .ws { grid-template-columns: 1fr 1fr; }
   .ws__title { grid-column: 1 / -1; }
 }
+
+/* ===== Ajustes v8 ===== */
+/* Íconos alternados: oscuro, café, oscuro, café, oscuro */
+.deco-i--bean { color: var(--olive); }
+.deco-i--leaf { color: var(--coffee); width: 36px; height: 36px; top: 2px; }
+
+/* Horario resumido y más compacto */
+.hours__table { max-width: 26rem; justify-self: center; width: 100%; font-size: .95rem; }
+.hours__table th, .hours__table td { padding: .6rem .8rem; }
+@media (min-width: 900px) { .hours__table { justify-self: start; } }
+
+/* Pie: contacto */
+.foot__contact { display: grid; gap: .45rem; }
+.foot__title { font-family: var(--f-display); font-weight: 400; font-size: 1.6rem; line-height: 1.1; color: var(--cream); }
+.foot__phone {
+  display: inline-flex; align-items: center; gap: .6rem; justify-self: start;
+  min-height: 48px; font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  color: var(--cream); text-decoration: none;
+}
+.foot__phone svg { width: 22px; height: 22px; fill: none; stroke: var(--caramel); stroke-width: 2; stroke-linejoin: round; }
+.foot__phone:active { opacity: .7; }
+@media (hover: hover) and (pointer: fine) { .foot__phone:hover span { text-decoration: underline; text-underline-offset: 4px; } }
+.foot__hint { font-size: .85rem; color: rgba(245, 231, 222, .65); }
+.hours__table th { white-space: nowrap; }
+.hours__table td { white-space: nowrap; }
+.hours__table tr.is-today th::after { display: table; margin: .35rem 0 0; }
