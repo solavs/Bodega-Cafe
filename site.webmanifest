@@ -1,0 +1,12 @@
+{
+  "name": "Bodega Café",
+  "short_name": "Bodega Café",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F5E7DE",
+  "theme_color": "#F5E7DE",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bodega Café · Cafetería en el Paseo El Carmen, Santa Tecla</title>
+<meta name="description" content="Bodega Café: cafecito bien hecho, postres y un ambiente tranquilo en Plaza Castellar, Paseo El Carmen, Santa Tecla. 4.8 estrellas en Google.">
+<meta name="theme-color" content="#F5E7DE">
+<meta name="color-scheme" content="light">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_SV">
+<meta property="og:site_name" content="Bodega Café">
+<meta property="og:title" content="Bodega Café · Santa Tecla">
+<meta property="og:description" content="Ven, crea y disfruta. Café, postres y un rato tranquilo en el Paseo El Carmen. Vea el menú y escríbanos por WhatsApp.">
+<meta property="og:url" content="https://solavs.github.io/Bodega-Cafe/">
+<meta property="og:image" content="https://solavs.github.io/Bodega-Cafe/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Bodega Café junto a tazas de latte">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://solavs.github.io/Bodega-Cafe/">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>document.documentElement.classList.add('js');try{var l=localStorage.getItem('bc-lang');if(l==='en')document.documentElement.lang='en'}catch(e){}</script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#menu" data-i18n="skip">Saltar al menú</a>
+
+<header class="topbar" id="top">
+  <a class="topbar__brand" href="#top" aria-label="Bodega Café, inicio">
+    <img src="assets/mark.svg" alt="" width="22" height="32">
+    <span>Bodega Café</span>
+  </a>
+  <nav class="topbar__nav" aria-label="Secciones">
+    <a href="#menu" data-i18n="nav.menu">Menú</a>
+    <a href="#visita" data-i18n="nav.visit">Visítenos</a>
+  </nav>
+  <button class="lang" type="button" id="langBtn" aria-label="Cambiar idioma a inglés" data-i18n-aria="lang.aria">
+    <span class="lang__opt" data-l="es">ES</span><span class="lang__opt" data-l="en">EN</span>
+  </button>
+</header>
+
+<main>
+<!-- 1 · Portada -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__bean" data-parallax="-0.12" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <div class="hero__mark">
+      <img data-parallax="0.06" src="assets/mark.svg" alt="" width="222" height="321" fetchpriority="high">
+    </div>
+    <h1 id="hero-title" class="hero__name">
+      <img src="assets/wordmark.svg" alt="Bodega Café" width="550" height="290">
+    </h1>
+    <p class="hero__tag" data-i18n="hero.tag">Ven, crea y disfruta</p>
+    <p class="hero__line" data-i18n="hero.line">Un cafecito bien hecho y un rincón tranquilo para quedarse, en pleno Paseo El Carmen.</p>
+    <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=Bodega+Caf%C3%A9+Santa+Tecla" target="_blank" rel="noopener">
+      <span class="stars" style="--rate:4.8" aria-hidden="true"></span>
+      <span class="rating__txt"><strong>4.8</strong> <span data-i18n="hero.google">en Google</span></span>
+    </a>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#menu" data-i18n="hero.cta">Ver el menú</a>
+      <a class="btn btn--ghost" href="#visita" data-i18n="hero.cta2">Cómo llegar</a>
+    </div>
+  </div>
+  <svg class="fields" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C70 6 150 0 220 14 290 28 350 30 400 22V60Z"/><path d="M0 60V44C90 22 190 22 280 38 330 46 370 48 400 44V60Z" opacity=".55"/></svg>
+</section>
+
+<!-- 2 · Franja con parallax -->
+<section class="band" aria-labelledby="band-title">
+  <div class="band__media">
+    <picture>
+      <source srcset="assets/img/barista-640.webp 640w, assets/img/barista-1280.webp 1280w" sizes="100vw" type="image/webp">
+      <img data-parallax="0.14" src="assets/img/barista-1280.webp" alt="Café filtrado preparándose en la barra" loading="lazy" width="1280" height="853">
+    </picture>
+  </div>
+  <div class="band__text reveal">
+    <h2 id="band-title" data-i18n="band.title">Hecho con calma, taza por taza</h2>
+    <p data-i18n="band.body">Del grano a su mesa: espresso, filtrados y bebidas frías, con algo dulce para acompañar.</p>
+  </div>
+</section>
+
+<!-- 3 · Menú -->
+<section class="menu" id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <h2 id="menu-title" class="sec-title reveal" data-i18n="menu.title">Menú</h2>
+    <p class="notice" role="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg>
+      <span data-i18n="menu.notice">Menú y precios de muestra para esta vista previa; se reemplazan por el menú real.</span>
+    </p>
+  </div>
+  <nav class="cats" id="cats" aria-label="Categorías del menú" data-i18n-aria="menu.catsAria">
+    <div class="cats__track" id="catsTrack"></div>
+  </nav>
+  <div class="wrap" id="menuList" aria-live="polite"></div>
+</section>
+
+<!-- 4 · La experiencia -->
+<section class="exp" id="experiencia" aria-labelledby="exp-title">
+  <div class="wrap">
+    <h2 id="exp-title" class="sec-title reveal" data-i18n="exp.title">La experiencia</h2>
+    <p class="sec-lead reveal" data-i18n="exp.lead">Su frase lo dice todo. Así se vive un rato en Bodega Café.</p>
+  </div>
+  <ol class="beats">
+    <li class="beat reveal">
+      <figure class="beat__img">
+        <picture><source srcset="assets/img/paseo-640.webp 640w, assets/img/paseo-1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" type="image/webp"><img data-parallax="0.08" src="assets/img/paseo-1280.webp" alt="Mesas al aire libre en una calle peatonal" loading="lazy" width="1280" height="853"></picture>
+      </figure>
+      <div class="beat__txt">
+        <h3><span class="beat__word" data-i18n="exp.w1">Ven</span></h3>
+        <p data-i18n="exp.t1">Sin prisa. Un paseo por El Carmen, una mesa y el primer sorbo del día.</p>
+      </div>
+    </li>
+    <li class="beat beat--flip reveal">
+      <figure class="beat__img">
+        <picture><source srcset="assets/img/madera-640.webp 640w, assets/img/madera-1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" type="image/webp"><img data-parallax="0.08" src="assets/img/madera-1280.webp" alt="Salón de café con mesas de madera" loading="lazy" width="1280" height="853"></picture>
+      </figure>
+      <div class="beat__txt">
+        <h3><span class="beat__word" data-i18n="exp.w2">Crea</span></h3>
+        <p data-i18n="exp.t2">Traiga su libreta, su proyecto o su plática pendiente. Aquí el tiempo rinde.</p>
+      </div>
+    </li>
+    <li class="beat reveal">
+      <figure class="beat__img">
+        <picture><source srcset="assets/img/amigos-640.webp 640w, assets/img/amigos-1280.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" type="image/webp"><img data-parallax="0.08" src="assets/img/amigos-1280.webp" alt="Amigos brindando con tazas de café" loading="lazy" width="1280" height="853"></picture>
+      </figure>
+      <div class="beat__txt">
+        <h3><span class="beat__word" data-i18n="exp.w3">Disfruta</span></h3>
+        <p data-i18n="exp.t3">En familia, con amigos o a solas. Un buen café se comparte… o se queda todo para usted.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- 5 · Opiniones -->
+<section class="reviews" id="opiniones" aria-labelledby="rev-title">
+  <div class="wrap reviews__grid">
+    <div class="reveal">
+      <h2 id="rev-title" class="sec-title" data-i18n="rev.title">Lo que dicen sus clientes</h2>
+      <div class="score">
+        <span class="score__num">4.8</span>
+        <div>
+          <span class="stars stars--lg" style="--rate:4.8" aria-hidden="true"></span>
+          <p class="score__src" data-i18n="rev.src">Calificación en Google</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="reviews__body" data-i18n="rev.body">Una calificación así se gana taza por taza. Lea las opiniones completas, tal como las escribieron sus clientes.</p>
+      <a class="btn btn--light" href="https://www.google.com/maps/search/?api=1&amp;query=Bodega+Caf%C3%A9+Santa+Tecla" target="_blank" rel="noopener" data-i18n="rev.cta">Leer opiniones en Google</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Pedido por WhatsApp -->
+<section class="order" id="pedido" aria-labelledby="order-title">
+  <div class="wrap order__grid">
+    <div class="reveal">
+      <h2 id="order-title" class="sec-title" data-i18n="order.title">Pida o reserve por WhatsApp</h2>
+      <p class="sec-lead" data-i18n="order.lead">Agregue productos desde el menú con el botón +, complete sus datos y le armamos el mensaje listo para enviar.</p>
+    </div>
+    <form class="form reveal" id="orderForm" novalidate>
+      <fieldset class="seg">
+        <legend data-i18n="order.typeLabel">¿Qué desea hacer?</legend>
+        <label><input type="radio" name="type" value="pickup" checked><span data-i18n="order.pickup">Pedido para recoger</span></label>
+        <label><input type="radio" name="type" value="table"><span data-i18n="order.table">Reservar mesa</span></label>
+        <label><input type="radio" name="type" value="ask"><span data-i18n="order.ask">Consulta</span></label>
+      </fieldset>
+
+      <div class="cart" id="cart">
+        <p class="cart__title" data-i18n="order.cart">Su pedido</p>
+        <ul class="cart__list" id="cartList"></ul>
+        <p class="cart__empty" id="cartEmpty" data-i18n="order.empty">Aún no ha agregado productos. Puede hacerlo desde el menú.</p>
+        <p class="cart__total" id="cartTotal" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="fName" data-i18n="order.name">Su nombre</label>
+        <input id="fName" name="name" type="text" autocomplete="given-name" enterkeyhint="next" maxlength="60" required>
+        <p class="field__err" id="fNameErr" data-i18n="order.nameErr">Escriba su nombre para saber a quién atender.</p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="fPeople" data-i18n="order.people">Personas</label>
+          <input id="fPeople" name="people" type="number" inputmode="numeric" min="1" max="30" value="2">
+        </div>
+        <div class="field">
+          <label for="fWhen" data-i18n="order.when">Día y hora</label>
+          <input id="fWhen" name="when" type="text" maxlength="40" data-i18n-ph="order.whenPh" placeholder="Ej.: sábado, 4 p.m.">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fNote" data-i18n="order.note">Nota (opcional)</label>
+        <textarea id="fNote" name="note" rows="2" maxlength="300" data-i18n-ph="order.notePh" placeholder="Ej.: leche deslactosada, sin azúcar…"></textarea>
+      </div>
+
+      <div class="preview">
+        <p class="preview__label" data-i18n="order.preview">Así se verá su mensaje</p>
+        <pre class="preview__msg" id="msgPreview"></pre>
+      </div>
+      <button class="btn btn--wa" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        <span data-i18n="order.send">Enviar por WhatsApp</span>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- 7 · Cómo llegar -->
+<section class="visit" id="visita" aria-labelledby="visit-title">
+  <div class="wrap">
+    <h2 id="visit-title" class="sec-title reveal" data-i18n="visit.title">Cómo llegar</h2>
+    <p class="address reveal">Plaza Castellar, P.º El Carmen, <span style="white-space:nowrap">local #9</span><br>Santa Tecla, La Libertad</p>
+    <ol class="route reveal">
+      <li><span class="route__dot" aria-hidden="true"></span><p data-i18n="visit.s1">Llegue al centro de Santa Tecla y busque el Paseo El Carmen, la calle peatonal junto a la Iglesia El Carmen.</p></li>
+      <li><span class="route__dot" aria-hidden="true"></span><p data-i18n="visit.s2">Camine por el paseo hasta Plaza Castellar.</p></li>
+      <li><span class="route__dot route__dot--end" aria-hidden="true"></span><p data-i18n="visit.s3">Busque el local #9: ahí le espera su cafecito.</p></li>
+    </ol>
+    <p class="tip reveal" data-i18n="visit.tip">Consejo: los fines de semana el paseo se llena; si viene en carro, llegue con tiempo para parquear.</p>
+    <div class="maps reveal">
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bodega+Caf%C3%A9+Santa+Tecla" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+        <span>Google Maps</span>
+      </a>
+      <a class="map-btn" href="https://waze.com/ul?q=Bodega%20Caf%C3%A9%20Santa%20Tecla&amp;navigate=yes" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5 0 9 3.4 9 7.8 0 2.7-1.6 4.6-3.5 5.6a2 2 0 0 1-3.8.9h-2.6a2 2 0 0 1-3.9-.6C5 16 3.4 14.4 3.2 12.4 4 12 4 11 4 10.5 4 6.5 7.6 3 12 3Zm-2.5 5.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm5 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm-5.3 3.8a.6.6 0 0 0-.4 1 4.2 4.2 0 0 0 6.4 0 .6.6 0 0 0-.9-.8 3 3 0 0 1-4.6 0 .6.6 0 0 0-.5-.2Z"/></svg>
+        <span>Waze</span>
+      </a>
+      <a class="map-btn" href="https://maps.apple.com/?q=Bodega%20Caf%C3%A9%20Santa%20Tecla" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5a4.3 4.3 0 0 0-3.4-1.8c-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.1-.1 1.6-.8 3-.8s1.8.8 3 .7c1.3 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.6ZM14.2 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3Z"/></svg>
+        <span data-i18n="visit.apple">Mapas de Apple</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Horario -->
+<section class="hours" id="horario" aria-labelledby="hours-title">
+  <div class="wrap hours__grid">
+    <div class="reveal">
+      <h2 id="hours-title" class="sec-title" data-i18n="hours.title">Horario</h2>
+      <p class="status" id="openStatus" aria-live="polite"></p>
+    </div>
+    <table class="hours__table reveal" id="hoursTable">
+      <caption class="sr" data-i18n="hours.caption">Horario de atención</caption>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <svg class="fields fields--top" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0V30C70 54 150 60 220 46 290 32 350 30 400 38V0Z"/></svg>
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <img src="assets/mark.svg" alt="" width="56" height="81" loading="lazy">
+      <div>
+        <p class="foot__name">Bodega Café</p>
+        <p data-i18n="hero.tag">Ven, crea y disfruta</p>
+      </div>
+    </div>
+    <ul class="social" aria-label="Redes sociales">
+      <li><a href="https://www.instagram.com/bodegacafe.sv/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.facebook.com/bodegacafe.sv" target="_blank" rel="noopener">Facebook</a></li>
+      <li><a href="https://www.tiktok.com/@bodegacafe.sv" target="_blank" rel="noopener">TikTok</a></li>
+    </ul>
+    <div class="credits">
+      <p data-i18n="foot.photos">Fotos ilustrativas de Unsplash (Licencia Unsplash); se reemplazan por fotos propias del local.</p>
+      <p><a href="credits.html" data-i18n="foot.creditsLink">Créditos de fotos y fuentes</a></p>
+      <p data-i18n="foot.fonts">Tipografías Gloock y Montserrat (SIL Open Font License). Logo © Bodega Café.</p>
+      <p class="foot__by" data-i18n="foot.by">Vista previa preparada por Solavs</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-fab" id="waFab" href="https://wa.me/50378559061" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-i18n-aria="fab.aria">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+  <span class="wa-fab__count" id="fabCount" hidden></span>
+</a>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
