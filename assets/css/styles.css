@@ -1082,6 +1082,6 @@ main > section, .hero { overflow-x: clip; }
 
 /* Galería: el lema con menos aire arriba y más abajo, separado de las fotos */
 .gal__caption { padding: .7rem 1rem 1.15rem; }
-/* Espacio emblema–nombre igual al del logo original (~7 % del alto del emblema) */
+/* Espacio visible de 16 px entre emblema y nombre (descuenta el margen interno de los SVG) */
 .hero__logo { --mw: clamp(112px, 30vw, 190px); }
-.hero__name { margin-top: calc(var(--mw) * .0975 - 4px); }
+.hero__name { margin-top: calc(16px - var(--mw) * .03); }
