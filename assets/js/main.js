@@ -13,7 +13,7 @@
     es: {
       'skip': 'Saltar al menú',
       'nav.menu': 'Menú', 'nav.visit': 'Dirección',
-      'drawer.open': 'Abrir menú', 'drawer.close': 'Cerrar menú', 'drawer.aria': 'Menú principal', 'drawer.home': 'Inicio',
+      'drawer.open': 'Abrir menú', 'drawer.close': 'Cerrar menú', 'drawer.aria': 'Menú principal', 'drawer.home': 'Inicio', 'ws.title': 'Talleres', 'ws.lead': 'Aprenda más sobre el café junto al equipo de Bodega Café, en la misma barra donde lo preparan.', 'ws.notice': 'Información de muestra: el tema, las fechas y el cupo del taller se confirman con Bodega Café.', 'ws.cta': 'Preguntar por el próximo taller', 'ws.msg': '¡Hola, Bodega Café! Quisiera información sobre sus talleres de café.',
       'lb.aria': 'Galería de fotos', 'lb.close': 'Cerrar', 'lb.prev': 'Foto anterior', 'lb.next': 'Foto siguiente', 'lb.photo': 'Ver foto {n} de {t}',
       'menu.sub': 'Quitar uno', 'rev.starsAria': '4.8 de 5 estrellas', 'rev.aria': 'Opiniones de clientes', 'rev.google': 'Reseña en Google', 'rev.five': '5 de 5 estrellas', 'rev.sampleTag': 'Muestra', 'rev.sampleText': 'Aquí irá una opinión corta y real de un cliente de Google.', 'rev.sampleBy': 'Opinión {n} de 5 · Google', 'rev.sampleNote': 'Opiniones de muestra; se reemplazan por reseñas reales de Google.',
       'hours.svtime': 'Hora de El Salvador: {t}',
@@ -73,7 +73,7 @@
     en: {
       'skip': 'Skip to menu',
       'nav.menu': 'Menu', 'nav.visit': 'Address',
-      'drawer.open': 'Open menu', 'drawer.close': 'Close menu', 'drawer.aria': 'Main menu', 'drawer.home': 'Home',
+      'drawer.open': 'Open menu', 'drawer.close': 'Close menu', 'drawer.aria': 'Main menu', 'drawer.home': 'Home', 'ws.title': 'Workshops', 'ws.lead': 'Learn more about coffee with the Bodega Café team, at the same bar where they make it.', 'ws.notice': 'Sample information: the workshop topic, dates and spots are confirmed with Bodega Café.', 'ws.cta': 'Ask about the next workshop', 'ws.msg': 'Hello, Bodega Café! I would like information about your coffee workshops.',
       'lb.aria': 'Photo gallery', 'lb.close': 'Close', 'lb.prev': 'Previous photo', 'lb.next': 'Next photo', 'lb.photo': 'View photo {n} of {t}',
       'menu.sub': 'Remove one', 'rev.starsAria': '4.8 out of 5 stars', 'rev.aria': 'Customer reviews', 'rev.google': 'Google review', 'rev.five': '5 out of 5 stars', 'rev.sampleTag': 'Sample', 'rev.sampleText': 'A short, real review from a Google customer will go here.', 'rev.sampleBy': 'Review {n} of 5 · Google', 'rev.sampleNote': 'Sample reviews; they will be replaced by real Google reviews.',
       'hours.svtime': 'El Salvador time: {t}',
@@ -430,7 +430,7 @@
   });
 
   var fab = document.getElementById('waFab');
-  function updateFab() { fab.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t('msg.fab')); }
+  function updateFab() { fab.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t('msg.fab')); var ws = document.getElementById('wsBtn'); if (ws) ws.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t('ws.msg')); }
 
   /* ------------------------------------------------------------------
      Horario (hora de El Salvador, UTC−6)

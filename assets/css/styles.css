@@ -809,3 +809,31 @@ main > section, .hero { overflow-x: clip; }
   -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, transparent 40%, #000 100%);
           mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, transparent 40%, #000 100%);
 }
+
+/* ===== Ajustes v6 ===== */
+/* Portada: bloque un poco más arriba */
+.hero { padding-top: calc(3rem + env(safe-area-inset-top, 0px)); padding-bottom: 8.5rem; }
+
+/* Íconos de un solo color */
+.deco-i--leaf, .deco-i--leaf2, .deco-i--bean2 { color: var(--coffee); }
+
+/* Menú lateral: líneas de separación */
+.drawer__nav { gap: 0; }
+.drawer__nav a { border-radius: 0; padding: 0 .35rem; min-height: 62px; border-bottom: 1px solid var(--line); }
+.drawer__nav a::before { content: none; }
+
+/* Talleres */
+.workshop { position: relative; overflow-x: clip; padding: 1.5rem 0 5rem; }
+.workshop > .wrap { position: relative; z-index: 1; }
+.deco--w1 { width: 46px; height: 58px; right: -6px; top: 3rem; }
+.ws { display: grid; gap: 1.75rem; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.ws__media { margin: 0; border-radius: 24px; overflow: hidden; aspect-ratio: 5 / 4; box-shadow: 0 18px 30px -22px rgba(34, 38, 21, .5); }
+.ws__media picture, .ws__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ws__body { display: grid; gap: 1rem; justify-items: center; text-align: center; }
+.ws__lead { font-size: 1.1rem; max-width: 32ch; color: var(--olive); }
+.ws .notice { text-align: left; }
+.ws .btn--wa { width: min(100%, 22rem); display: inline-flex; align-items: center; justify-content: center; gap: .5rem; }
+@media (min-width: 900px) {
+  .ws { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+  .ws__body { justify-items: start; text-align: left; }
+}
