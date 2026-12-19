@@ -654,9 +654,9 @@
     document.getElementById('quotesNote').hidden = true;
     var track = document.getElementById('quotesTrack'), dots = document.getElementById('quotesDots');
     function card(r, clone) {
-      return '<figure class="quote"' + (clone ? ' aria-hidden="true"' : '') + '><div class="quote__top"><span class="stars" style="--rate:5" role="img" aria-label="' + esc(t('rev.five')) + '"></span></div>' +
-        '<blockquote class="quote__text">“' + esc(r[lang] || r.es) + '”</blockquote>' +
-        '<figcaption class="quote__by">' + esc(r.by) + '</figcaption></figure>';
+      return '<figure class="quote"' + (clone ? ' aria-hidden="true"' : '') + '><figcaption class="quote__by">' + esc(r.by) + '</figcaption>' +
+        '<div class="quote__top"><span class="stars" style="--rate:5" role="img" aria-label="' + esc(t('rev.five')) + '"></span></div>' +
+        '<blockquote class="quote__text">“' + esc(r[lang] || r.es) + '”</blockquote></figure>';
     }
     /* Tres copias seguidas: se empieza en la del medio y, al detenerse en una copia
        de los extremos, se salta sin animación a la tarjeta equivalente del medio. */

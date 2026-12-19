@@ -908,3 +908,10 @@ main > section, .hero { overflow-x: clip; }
 .score__feet { position: absolute; left: 18%; right: 18%; bottom: -9px; height: 9px; display: flex; justify-content: space-between; pointer-events: none; }
 .score__feet::before, .score__feet::after { content: ""; width: 22px; height: 9px; border-radius: 0 0 6px 6px; background: rgba(245, 231, 222, .2); }
 @media (prefers-reduced-motion: reduce) { .score.is-in .score__lever { animation: none; } }
+
+/* ===== Ajustes v10 ===== */
+.drawer__nav a { min-height: 74px; }
+.score__lever { background: rgba(245, 231, 222, .32); box-shadow: none; }
+.quote__by { margin-top: 0; font-size: 1rem; }
+.quote__text { margin-top: .15rem; }
+.drawer__panel { overflow-y: auto; overscroll-behavior: contain; }
