@@ -517,6 +517,7 @@
     ticking = false;
     var y = window.scrollY;
     topbar.classList.toggle('is-scrolled', y > 40);
+    markNav();
     /* Parallax decorativo activo siempre, a pedido del negocio, aunque el equipo pida menos movimiento. */
     for (var i = 0; i < parallaxEls.length; i++) {
       var el = parallaxEls[i], box = (el.closest('.band__media, .beat__img, .hero__logo') || el.parentElement).getBoundingClientRect();
@@ -526,6 +527,15 @@
       var rot = parseFloat(el.getAttribute('data-rotate')) || 0;
       el.style.transform = 'translate3d(0,' + (center * -speed).toFixed(1) + 'px,0)' + (rot ? ' rotate(' + (center * rot).toFixed(1) + 'deg)' : '');
     }
+  }
+  /* Menú superior: marca la sección que se está viendo (solo se ve en escritorio) */
+  var navLinks = [].slice.call(document.querySelectorAll('.topbar__nav a'));
+  var spySecs = [].slice.call(document.querySelectorAll('main > section, footer.foot'));
+  function markNav() {
+    var line = vh * 0.35, cur = null;
+    for (var i = 0; i < spySecs.length; i++) { if (spySecs[i].getBoundingClientRect().top <= line) cur = spySecs[i]; }
+    var id = cur && cur.id ? '#' + cur.id : '';
+    navLinks.forEach(function (a) { if (a.getAttribute('href') === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll', onScroll, { passive: true });
