@@ -1142,3 +1142,27 @@ main > section, .hero { overflow-x: clip; }
   /* Pie: más aire bajo la curva */
   .foot { padding-top: 8rem; }
 }
+
+/* ===== v20 · Portada en teléfono y tableta: contenido centrado en vertical =====
+   Se centra en el espacio libre entre la barra superior (≈62–76 px) y el botón
+   flotante de WhatsApp (60 px + 16 px de margen), para que nada se tape. */
+@media (max-width: 1023.98px) {
+  .hero {
+    padding-top: calc(88px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(88px + var(--safe-b));
+    align-content: center;
+  }
+}
+/* Teléfonos bajitos: logo y espacios un poco menores para que todo quepa en pantalla */
+@media (max-width: 1023.98px) and (max-height: 760px) {
+  .hero { padding-top: calc(80px + env(safe-area-inset-top, 0px)); }
+  .hero__mark img { width: min(clamp(112px, 30vw, 190px), 12svh); }
+  .hero__logo { --mw: min(clamp(112px, 30vw, 190px), 12svh); }
+  .hero__name { width: min(clamp(210px, 66vw, 400px), 29svh); }
+  .hero__tag { margin-top: .45rem; }
+  .hero__deco { margin-top: .5rem; height: 46px; }
+  .rating { margin-top: .2rem; }
+  .hero__actions { margin-top: .5rem; gap: .5rem; }
+  .hero__actions .btn { min-height: 46px; padding-block: .5rem; }
+  .hero { padding-bottom: calc(84px + var(--safe-b)); }
+}
