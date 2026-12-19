@@ -1332,3 +1332,9 @@ main > section, .hero { overflow-x: clip; }
   .rating { margin-top: 1.3rem; }
   .hero { padding-top: calc(7rem + env(safe-area-inset-top, 0px)); padding-bottom: 5.5rem; }
 }
+
+/* ===== v30 · Escritorio: emblema más grande y un poco más de separación entre las dos columnas ===== */
+@media (min-width: 1024px) {
+  .hero__mark img { width: min(25vw, 37vh, 380px); }
+  .hero__inner { column-gap: clamp(4.5rem, 8.5vw, 9rem); }
+}
