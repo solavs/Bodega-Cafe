@@ -1027,3 +1027,23 @@ main > section, .hero { overflow-x: clip; }
   .hero.is-in .deco-i--leaf2 { animation-duration: 9.8s !important; animation-delay: -5.1s !important; }
   .hero.is-in .deco-i--bean2 { animation-duration: 10.4s !important; animation-delay: -4s !important; }
 }
+
+/* ===== Ajustes v15 ===== */
+/* Franja: la foto entra difuminada desde arriba, sin corte brusco */
+.band__media::after {
+  background: linear-gradient(180deg, var(--olive) 0%, rgba(34, 38, 21, .6) 12%, rgba(34, 38, 21, 0) 34%, rgba(34, 38, 21, 0) 60%, var(--olive) 100%);
+}
+
+/* Galería: el lema arriba */
+.gal { grid-template-areas: "cap cap" "a b" "a c" "d d"; }
+.gal__caption { padding: .9rem 1rem .5rem; }
+@media (min-width: 900px) { .gal { grid-template-areas: "cap cap cap" "a b c" "a d d"; } }
+
+/* 4.8 en la letra de texto, más legible */
+.score__num { font-family: var(--f-text); font-weight: 600; font-size: clamp(2.6rem, 11vw, 3.3rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+
+/* Talleres: tacitas de fondo */
+.workshop .deco { color: var(--coffee); opacity: .14; --deco-cut: var(--cream-3); }
+.deco--w1 { width: 58px; height: 58px; right: -10px; top: 2.5rem; }
+.deco--w2 { width: 44px; height: 44px; left: -6px; top: 45%; }
+.deco--w3 { width: 52px; height: 52px; right: 8%; bottom: 3rem; }
