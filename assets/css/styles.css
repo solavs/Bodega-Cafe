@@ -1288,3 +1288,21 @@ main > section, .hero { overflow-x: clip; }
 @media (min-width: 1024px) and (prefers-reduced-transparency: reduce) {
   .topbar { background: var(--cream); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* ===== v27 · Escritorio: franja compacta, la foto queda de fondo detrás del texto ===== */
+@media (min-width: 1024px) {
+  .hero .fields { height: 52px; }
+  .band { display: grid; }
+  .band__media, .band__text { grid-area: 1 / 1; }
+  .band__media {
+    height: auto; margin-top: -1px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .5) 14%, #000 34%);
+            mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .5) 14%, #000 34%);
+  }
+  /* velo oscuro para que el texto se lea sobre la foto */
+  .band__media::after {
+    background: linear-gradient(180deg, rgba(34, 38, 21, .55) 0%, rgba(34, 38, 21, .7) 60%, var(--olive) 100%);
+  }
+  .band__text { z-index: 1; align-self: center; margin-top: 0; padding: 4.25rem var(--gutter) 4rem; max-width: 52rem; }
+  .band__text p { max-width: 58ch; }
+}
