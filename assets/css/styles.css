@@ -787,3 +787,25 @@ main > section, .hero { overflow-x: clip; }
 .quote--sample .quote__text { font-style: normal; }
 .quote::after { top: auto; bottom: -.9rem; right: 1rem; font-size: 5rem; }
 .quotes__track { margin-inline: calc(var(--gutter) * -1); }
+
+/* ===== Ajustes v5 ===== */
+.btn--icon { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; }
+.btn__i { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Opiniones: carrusel a todo lo ancho, tarjeta centrada */
+.quotes { width: 100vw; max-width: none; margin-inline: calc(50% - 50vw); justify-self: center; }
+.quotes__track {
+  --cw: min(82vw, 22rem);
+  margin-inline: 0; grid-auto-columns: var(--cw);
+  padding-inline: calc((100% - var(--cw)) / 2);
+  scroll-padding-inline: calc((100% - var(--cw)) / 2);
+}
+.quote { min-height: 0; }
+.quote__by { font-weight: 600; color: var(--coffee); }
+
+/* Dirección: calles muy suaves, lejos del texto */
+.visit__map {
+  color: rgba(115, 76, 47, .07); filter: blur(1.5px);
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, transparent 40%, #000 100%);
+          mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, transparent 40%, #000 100%);
+}

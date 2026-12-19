@@ -15,7 +15,7 @@
       'nav.menu': 'Menú', 'nav.visit': 'Dirección',
       'drawer.open': 'Abrir menú', 'drawer.close': 'Cerrar menú', 'drawer.aria': 'Menú principal', 'drawer.home': 'Inicio',
       'lb.aria': 'Galería de fotos', 'lb.close': 'Cerrar', 'lb.prev': 'Foto anterior', 'lb.next': 'Foto siguiente', 'lb.photo': 'Ver foto {n} de {t}',
-      'menu.sub': 'Quitar uno', 'rev.starsAria': '4.8 de 5 estrellas', 'rev.aria': 'Opiniones de clientes', 'rev.google': 'Reseña en Google', 'rev.sampleTag': 'Muestra', 'rev.sampleText': 'Aquí irá una opinión corta y real de un cliente de Google.', 'rev.sampleBy': 'Opinión {n} de 5 · Google', 'rev.sampleNote': 'Opiniones de muestra; se reemplazan por reseñas reales de Google.',
+      'menu.sub': 'Quitar uno', 'rev.starsAria': '4.8 de 5 estrellas', 'rev.aria': 'Opiniones de clientes', 'rev.google': 'Reseña en Google', 'rev.five': '5 de 5 estrellas', 'rev.sampleTag': 'Muestra', 'rev.sampleText': 'Aquí irá una opinión corta y real de un cliente de Google.', 'rev.sampleBy': 'Opinión {n} de 5 · Google', 'rev.sampleNote': 'Opiniones de muestra; se reemplazan por reseñas reales de Google.',
       'hours.svtime': 'Hora de El Salvador: {t}',
       'lang.aria': 'Cambiar idioma a inglés',
       'hero.tag': 'Ven, crea y disfruta',
@@ -33,7 +33,6 @@
       'exp.title': 'La experiencia',
       'exp.lead': 'Un café de la mañana, una plática que se alarga o una tarde de trabajo con algo dulce al lado: en el Paseo El Carmen está el lugar adecuado.',
       'exp.motto': 'Ven, crea y disfruta',
-      'exp.body': 'Un espacio cómodo, atención cercana y la confianza de sus clientes: 4.8 estrellas en Google.',
       'rev.title': 'Lo que dicen sus clientes',
       'rev.src': 'Calificación en Google',
       'rev.body': 'Una calificación así se gana taza por taza. Lea las opiniones completas, tal como las escribieron sus clientes.',
@@ -76,7 +75,7 @@
       'nav.menu': 'Menu', 'nav.visit': 'Address',
       'drawer.open': 'Open menu', 'drawer.close': 'Close menu', 'drawer.aria': 'Main menu', 'drawer.home': 'Home',
       'lb.aria': 'Photo gallery', 'lb.close': 'Close', 'lb.prev': 'Previous photo', 'lb.next': 'Next photo', 'lb.photo': 'View photo {n} of {t}',
-      'menu.sub': 'Remove one', 'rev.starsAria': '4.8 out of 5 stars', 'rev.aria': 'Customer reviews', 'rev.google': 'Google review', 'rev.sampleTag': 'Sample', 'rev.sampleText': 'A short, real review from a Google customer will go here.', 'rev.sampleBy': 'Review {n} of 5 · Google', 'rev.sampleNote': 'Sample reviews; they will be replaced by real Google reviews.',
+      'menu.sub': 'Remove one', 'rev.starsAria': '4.8 out of 5 stars', 'rev.aria': 'Customer reviews', 'rev.google': 'Google review', 'rev.five': '5 out of 5 stars', 'rev.sampleTag': 'Sample', 'rev.sampleText': 'A short, real review from a Google customer will go here.', 'rev.sampleBy': 'Review {n} of 5 · Google', 'rev.sampleNote': 'Sample reviews; they will be replaced by real Google reviews.',
       'hours.svtime': 'El Salvador time: {t}',
       'lang.aria': 'Switch language to Spanish',
       'hero.tag': 'Come, create and enjoy',
@@ -94,7 +93,6 @@
       'exp.title': 'The experience',
       'exp.lead': 'A morning coffee, a chat that runs long or an afternoon of work with something sweet on the side: Paseo El Carmen is the right place.',
       'exp.motto': 'Come, create and enjoy',
-      'exp.body': 'A comfortable space, friendly service and the trust of its customers: 4.8 stars on Google.',
       'rev.title': 'What customers say',
       'rev.src': 'Google rating',
       'rev.body': 'A rating like this is earned one cup at a time. Read the full reviews, exactly as customers wrote them.',
@@ -192,7 +190,13 @@
      Formato: { es: 'texto', en: 'text', by: 'Nombre como aparece en Google' }
      Mientras esté vacío, el carrusel no se muestra.
   ------------------------------------------------------------------ */
-  var REVIEWS = [];
+  /* Reseñas reales de Google, enviadas por el negocio (extractos cortos). */
+  var REVIEWS = [
+    { by: 'Xawuel Awaya', es: 'Muy rico, la atención exelente, te hacen sentir muy bien… Sus cafés y capuchinos de película…', en: 'Delicious, excellent service, they make you feel very welcome… Their coffees and cappuccinos are out of this world…' },
+    { by: 'Jacqueline Panama', es: 'Excelente lugar para tomar café de primera calidad.', en: 'An excellent place for top-quality coffee.' },
+    { by: 'Dalila Chávez', es: 'Café súper delicioso!!! Amabilidad 10/10. Definitivamente tengo que volver para probar los desayunos.', en: 'Super delicious coffee!!! Friendliness 10/10. I definitely have to come back to try the breakfasts.' },
+    { by: 'Carmen Figueroa', es: 'Desde que lo descubrí sólo ahí compro el café, lo muelen al instante y eso hace que café mantenga el aroma.', en: 'Since I found it, it’s the only place I buy coffee: they grind it on the spot and it keeps its aroma.' }
+  ];
   var CAT_ICON = { calientes: 'i-cup', frias: 'i-juice', desayunos: 'i-egg', salados: 'i-sandwich', postres: 'i-cake' };
 
   /* ------------------------------------------------------------------
@@ -641,27 +645,46 @@
   ------------------------------------------------------------------ */
   function renderQuotes() {
     var box = document.getElementById('quotes');
-    var sample = !REVIEWS.length;
-    var list = sample ? [1, 2, 3, 4, 5] : REVIEWS.slice(0, 5);
+    var list = REVIEWS.slice(0, 5), n = list.length;
+    if (!n) { box.hidden = true; return; }
     box.hidden = false;
-    document.getElementById('quotesNote').hidden = !sample;
+    document.getElementById('quotesNote').hidden = true;
     var track = document.getElementById('quotesTrack'), dots = document.getElementById('quotesDots');
-    track.innerHTML = list.map(function (r, i) {
-      if (sample) {
-        return '<figure class="quote quote--sample"><div class="quote__top"><span class="stars" style="--rate:5" aria-hidden="true"></span><span class="quote__tag">' + esc(t('rev.sampleTag')) + '</span></div>' +
-          '<blockquote class="quote__text">' + esc(t('rev.sampleText')) + '</blockquote>' +
-          '<figcaption class="quote__by">' + esc(fmt(t('rev.sampleBy'), { n: i + 1 })) + '</figcaption></figure>';
-      }
-      return '<figure class="quote"><div class="quote__top"><span class="stars" style="--rate:5" aria-hidden="true"></span></div>' +
+    function card(r, clone) {
+      return '<figure class="quote"' + (clone ? ' aria-hidden="true"' : '') + '><div class="quote__top"><span class="stars" style="--rate:5" role="img" aria-label="' + esc(t('rev.five')) + '"></span></div>' +
         '<blockquote class="quote__text">“' + esc(r[lang] || r.es) + '”</blockquote>' +
-        '<figcaption class="quote__by">' + esc(r.by) + ' · ' + esc(t('rev.google')) + '</figcaption></figure>';
-    }).join('');
+        '<figcaption class="quote__by">' + esc(r.by) + '</figcaption></figure>';
+    }
+    /* Tres copias seguidas: se empieza en la del medio y, al detenerse en una copia
+       de los extremos, se salta sin animación a la tarjeta equivalente del medio. */
+    var html = '';
+    for (var k = 0; k < 3; k++) list.forEach(function (r) { html += card(r, k !== 1); });
+    track.innerHTML = html;
     dots.innerHTML = list.map(function (_, i) { return '<span' + (i ? '' : ' class="is-on"') + '></span>'; }).join('');
-    track.onscroll = function () {
-      var cards = track.children, mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+    var cards = track.children;
+    function nearest() {
+      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
       for (var i = 0; i < cards.length; i++) { var c = cards[i], d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }
-      [].forEach.call(dots.children, function (d, i) { d.classList.toggle('is-on', i === best); });
+      return best;
+    }
+    function centerOn(i) { var c = cards[i]; track.scrollLeft = c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2; }
+    function settle() {
+      var i = nearest();
+      if (i < n || i >= 2 * n) {
+        var snap = track.style.scrollSnapType; track.style.scrollSnapType = 'none';
+        centerOn(n + (i % n));
+        track.style.scrollSnapType = snap;
+      }
+    }
+    requestAnimationFrame(function () { centerOn(n); });
+    var timer;
+    track.onscroll = function () {
+      var i = nearest() % n;
+      [].forEach.call(dots.children, function (d, j) { d.classList.toggle('is-on', j === i); });
+      clearTimeout(timer); timer = setTimeout(settle, 140);
     };
+    if ('onscrollend' in window) track.onscrollend = function () { clearTimeout(timer); settle(); };
+    if (!box.dataset.rs) { box.dataset.rs = '1'; window.addEventListener('resize', function () { centerOn(n + nearest() % n); }, { passive: true }); }
   }
 
   applyLang(false);
