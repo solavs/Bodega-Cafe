@@ -13,7 +13,8 @@
     es: {
       'skip': 'Saltar al menú',
       'nav.menu': 'Menú', 'nav.visit': 'Dirección',
-      'drawer.open': 'Abrir menú', 'drawer.close': 'Cerrar menú', 'drawer.aria': 'Menú principal', 'drawer.home': 'Inicio', 'ws.title': 'Talleres', 'ws.kicker': 'Taller de métodos', 'ws.name': 'El arte de la prensa francesa', 'ws.lead': 'Técnica, extracción y bebidas creativas: aprenda a preparar café con la técnica correcta y a lograr un sabor más intenso y equilibrado.', 'ws.kitTitle': 'Se lleva su kit cafetero', 'ws.kit1': 'Café gourmet (200 g)', 'ws.kit2': 'Prensa francesa de 1 L', 'ws.kit3': 'Espumador de leche', 'ws.kit4': 'Taza de cerámica', 'ws.meta': 'Última edición: 18 de abril de 2026 · $40 · cupos limitados', 'drawer.contact': 'Contacto',
+      'drawer.open': 'Abrir menú', 'drawer.close': 'Cerrar menú', 'drawer.aria': 'Menú principal', 'drawer.home': 'Inicio', 'ws.title': 'Talleres', 'ws.kicker': 'Taller de métodos', 'ws.name': 'El arte de la prensa francesa', 'ws.lead': 'Técnica, extracción y bebidas creativas: aprenda a preparar café con la técnica correcta y a lograr un sabor más intenso y equilibrado.', 'ws.kitTitle': 'Se lleva su kit cafetero', 'ws.kit1': 'Café gourmet (200 g)', 'ws.kit2': 'Prensa francesa de 1 L', 'ws.kit3': 'Espumador de leche', 'ws.kit4': 'Taza de cerámica', 'ws.meta': 'Última edición: 18 de abril de 2026 · $40 · cupos limitados', 'ws.cta': 'Inscribirme por WhatsApp',
+      'msg.ws': '¡Hola, Bodega Café! Quisiera formar parte del taller «{w}». ¿Me comparten la información para inscribirme?', 'drawer.contact': 'Contacto',
       'lb.aria': 'Galería de fotos', 'lb.close': 'Cerrar', 'lb.prev': 'Foto anterior', 'lb.next': 'Foto siguiente', 'lb.photo': 'Ver foto {n} de {t}',
       'menu.sub': 'Quitar uno', 'rev.starsAria': '4.8 de 5 estrellas', 'rev.aria': 'Opiniones de clientes', 'rev.google': 'Reseña en Google', 'rev.five': '5 de 5 estrellas', 'rev.prev': 'Opinión anterior', 'rev.next': 'Opinión siguiente', 'rev.sampleTag': 'Muestra', 'rev.sampleText': 'Aquí irá una opinión corta y real de un cliente de Google.', 'rev.sampleBy': 'Opinión {n} de 5 · Google', 'rev.sampleNote': 'Opiniones de muestra; se reemplazan por reseñas reales de Google.',
       'hours.svtime': 'Hora de El Salvador: {t}',
@@ -77,7 +78,7 @@
     en: {
       'skip': 'Skip to menu',
       'nav.menu': 'Menu', 'nav.visit': 'Address',
-      'drawer.open': 'Open menu', 'drawer.close': 'Close menu', 'drawer.aria': 'Main menu', 'drawer.home': 'Home', 'ws.title': 'Workshops', 'ws.kicker': 'Brewing methods workshop', 'ws.name': 'The art of the French press', 'ws.lead': 'Technique, extraction and creative drinks: learn to brew coffee the right way and get a fuller, more balanced flavour.', 'ws.kitTitle': 'You take home a coffee kit', 'ws.kit1': 'Gourmet coffee (200 g)', 'ws.kit2': '1 L French press', 'ws.kit3': 'Milk frother', 'ws.kit4': 'Ceramic mug', 'ws.meta': 'Last edition: April 18, 2026 · $40 · limited spots', 'drawer.contact': 'Contact',
+      'drawer.open': 'Open menu', 'drawer.close': 'Close menu', 'drawer.aria': 'Main menu', 'drawer.home': 'Home', 'ws.title': 'Workshops', 'ws.kicker': 'Brewing methods workshop', 'ws.name': 'The art of the French press', 'ws.lead': 'Technique, extraction and creative drinks: learn to brew coffee the right way and get a fuller, more balanced flavour.', 'ws.kitTitle': 'You take home a coffee kit', 'ws.kit1': 'Gourmet coffee (200 g)', 'ws.kit2': '1 L French press', 'ws.kit3': 'Milk frother', 'ws.kit4': 'Ceramic mug', 'ws.meta': 'Last edition: April 18, 2026 · $40 · limited spots', 'ws.cta': 'Sign up on WhatsApp', 'drawer.contact': 'Contact',
       'lb.aria': 'Photo gallery', 'lb.close': 'Close', 'lb.prev': 'Previous photo', 'lb.next': 'Next photo', 'lb.photo': 'View photo {n} of {t}',
       'menu.sub': 'Remove one', 'rev.starsAria': '4.8 out of 5 stars', 'rev.aria': 'Customer reviews', 'rev.google': 'Google review', 'rev.five': '5 out of 5 stars', 'rev.prev': 'Previous review', 'rev.next': 'Next review', 'rev.sampleTag': 'Sample', 'rev.sampleText': 'A short, real review from a Google customer will go here.', 'rev.sampleBy': 'Review {n} of 5 · Google', 'rev.sampleNote': 'Sample reviews; they will be replaced by real Google reviews.',
       'hours.svtime': 'El Salvador time: {t}',
@@ -446,6 +447,7 @@
     fab.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(T.es['msg.fab']);
     var fw = document.getElementById('footWa'); if (fw) fw.href = fab.href;
     var cw = document.getElementById('choiceWa'); if (cw) cw.href = fab.href;
+    var ww = document.getElementById('wsWa'); if (ww) ww.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(fmt(T.es['msg.ws'], { w: T.es['ws.name'] }));
   }
 
   /* Botón flotante: antes de ir a WhatsApp, el cliente elige entre el menú virtual o una consulta directa */

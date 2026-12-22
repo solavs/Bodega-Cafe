@@ -1499,3 +1499,6 @@ main > section, .hero { overflow-x: clip; }
 .pick--time::-webkit-calendar-picker-indicator { opacity: .6; cursor: pointer; }
 .field-row--when { align-items: start; }
 .field__hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ===== v39 · Talleres: botón para inscribirse por WhatsApp ===== */
+.ws__cta { margin-top: 1.25rem; }
