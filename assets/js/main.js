@@ -67,6 +67,10 @@
       'msg.people': 'Personas: {p}', 'msg.when': 'Día y hora: {w}', 'msg.note': 'Nota: {x}',
       'msg.thanks': '¡Muchas gracias!',
       'msg.fab': '¡Hola, Bodega Café! Quisiera hacer una consulta.',
+      'choice.title': '¿Qué desea hacer?',
+      'choice.lead': 'Puede ordenar en nuestro menú virtual o comunicarse directamente por WhatsApp.',
+      'choice.menu': 'Ordenar en el menú virtual', 'choice.menuSub': 'Elija sus productos y envíe su pedido',
+      'choice.wa': 'Escribir por WhatsApp', 'choice.waSub': 'Para consultas o dudas',
       'title': 'Bodega Café · Cafetería en el Paseo El Carmen, Santa Tecla'
     },
     en: {
@@ -126,6 +130,10 @@
       'msg.people': 'People: {p}', 'msg.when': 'Day and time: {w}', 'msg.note': 'Note: {x}',
       'msg.thanks': 'Thank you!',
       'msg.fab': 'Hi, Bodega Café! I have a question.',
+      'choice.title': 'What would you like to do?',
+      'choice.lead': 'You can order from our online menu or message us directly on WhatsApp.',
+      'choice.menu': 'Order from the online menu', 'choice.menuSub': 'Pick your items and send your order',
+      'choice.wa': 'Message us on WhatsApp', 'choice.waSub': 'For questions or inquiries',
       'title': 'Bodega Café · Coffee shop on Paseo El Carmen, Santa Tecla'
     }
   };
@@ -430,7 +438,38 @@
   });
 
   var fab = document.getElementById('waFab');
-  function updateFab() { fab.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(T.es['msg.fab']); var fw = document.getElementById('footWa'); if (fw) fw.href = fab.href; }
+  function updateFab() {
+    fab.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(T.es['msg.fab']);
+    var fw = document.getElementById('footWa'); if (fw) fw.href = fab.href;
+    var cw = document.getElementById('choiceWa'); if (cw) cw.href = fab.href;
+  }
+
+  /* Botón flotante: antes de ir a WhatsApp, el cliente elige entre el menú virtual o una consulta directa */
+  var choice = document.getElementById('waChoice');
+  function closeChoice(after) {
+    if (!choice.open) { if (after) after(); return; }
+    if (reduceMQ.matches) { choice.close(); if (after) after(); return; }
+    choice.classList.add('is-closing');
+    var done = false, fin = function () { if (done) return; done = true; choice.classList.remove('is-closing'); choice.close(); if (after) after(); };
+    choice.querySelector('.choice__panel').addEventListener('transitionend', fin, { once: true });
+    setTimeout(fin, 240);
+  }
+  if (choice && choice.showModal) {
+    fab.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (choice.open) return;
+      choice.classList.remove('is-closing'); choice.showModal();
+    });
+    document.getElementById('choiceClose').addEventListener('click', function () { closeChoice(function () { fab.focus(); }); });
+    choice.addEventListener('click', function (e) { if (e.target === choice) closeChoice(); });
+    choice.addEventListener('cancel', function (e) { e.preventDefault(); closeChoice(function () { fab.focus(); }); });
+    document.getElementById('choiceMenu').addEventListener('click', function (e) {
+      e.preventDefault();
+      choice.classList.remove('is-closing'); choice.close();
+      document.getElementById('menu').scrollIntoView({ behavior: reduceMQ.matches ? 'auto' : 'smooth', block: 'start' });
+    });
+    document.getElementById('choiceWa').addEventListener('click', function () { choice.classList.remove('is-closing'); choice.close(); });
+  }
 
   /* ------------------------------------------------------------------
      Horario (hora de El Salvador, UTC−6)
@@ -489,7 +528,7 @@
     nodes.forEach(function (n) { n.textContent = t(n.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-ph]').forEach(function (n) { n.placeholder = t(n.getAttribute('data-i18n-ph')); });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (n) { n.setAttribute('aria-label', t(n.getAttribute('data-i18n-aria'))); });
-    renderMenu(); renderCart(); renderHours(); updateFab();
+    [renderMenu, renderCart, renderHours, updateFab].forEach(function (fn) { try { fn(); } catch (err) { if (window.console) console.error(err); } });
     if (typeof renderQuotes === 'function') renderQuotes();
     document.querySelectorAll('.gal__btn').forEach(function (b, i, all) { b.setAttribute('aria-label', fmt(t('lb.photo'), { n: i + 1, t: all.length })); });
     if (typeof updateFades === 'function') updateFades();
