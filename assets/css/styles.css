@@ -1481,13 +1481,11 @@ main > section, .hero { overflow-x: clip; }
 }
 @media (prefers-reduced-motion: reduce) { .cal { animation: none; } }
 
-/* ===== v36 · Modal de WhatsApp en teléfono: misma animación suave que el menú lateral (desktop sin cambios) ===== */
+/* ===== v36 · Modal de WhatsApp en teléfono: aparece sin animación (desktop sin cambios) ===== */
 @media (max-width: 639.98px) {
-  .choice::backdrop { background: rgba(16, 18, 10, .45); transition: opacity 260ms ease, overlay 300ms allow-discrete, display 300ms allow-discrete; }
-  .choice__panel { transform: translateY(100%); transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1); }
-  .choice[open] .choice__panel { transform: none; }
-  @starting-style { .choice[open] .choice__panel { transform: translateY(100%); } }
-  .choice.is-closing .choice__panel { transform: translateY(100%); transition-duration: 220ms; }
+  .choice::backdrop, .choice__panel { transition: none; animation: none; }
+  .choice__panel, .choice[open] .choice__panel, .choice.is-closing .choice__panel { transform: none; opacity: 1; }
+  @starting-style { .choice[open] .choice__panel { transform: none; opacity: 1; } .choice[open]::backdrop { opacity: 1; } }
 }
 
 /* ===== v37 · El calendario se abre dentro del formulario (el ticket recorta lo que sobresale) ===== */

@@ -452,7 +452,7 @@
   var choice = document.getElementById('waChoice');
   function closeChoice(after) {
     if (!choice.open) { if (after) after(); return; }
-    if (reduceMQ.matches) { choice.close(); if (after) after(); return; }
+    if (reduceMQ.matches || window.matchMedia('(max-width: 639.98px)').matches) { choice.close(); if (after) after(); return; }
     choice.classList.add('is-closing');
     var done = false, fin = function () { if (done) return; done = true; choice.classList.remove('is-closing'); choice.close(); if (after) after(); };
     choice.querySelector('.choice__panel').addEventListener('transitionend', fin, { once: true });
