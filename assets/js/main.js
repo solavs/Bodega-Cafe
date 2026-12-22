@@ -410,7 +410,13 @@
     lines.push('', es('msg.thanks'));
     return lines.join('\n');
   }
-  function updatePreview() { if (preview) preview.textContent = buildMessage(); }
+  /* Check verde junto al label de Día y Hora cuando el valor es válido */
+  function markOk() {
+    var d = document.getElementById('fDay'), tm = document.getElementById('fTime');
+    if (d) d.closest('.field').classList.toggle('is-ok', !!pickedDay);
+    if (tm) tm.closest('.field').classList.toggle('is-ok', !!pickedDay && timeOk());
+  }
+  function updatePreview() { if (preview) preview.textContent = buildMessage(); try { markOk(); } catch (e) {} }
   var REQUIRED = ['fName', 'fPeople', 'fDay', 'fTime'];
   function isValid(el) {
     if (el.id === 'fDay') return !!pickedDay;
@@ -618,6 +624,7 @@
     dayBtn.classList.toggle('is-empty', !pickedDay);
     renderTimes();
     if (!cal.hidden) renderCal();
+    markOk();
   }
   function openCal() {
     var base = pickedDay || svToday(), b = new Date(base);

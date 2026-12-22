@@ -1502,3 +1502,15 @@ main > section, .hero { overflow-x: clip; }
 
 /* ===== v39 · Talleres: botón para inscribirse por WhatsApp ===== */
 .ws__cta { margin-top: 1.25rem; }
+
+/* ===== v40 · Check verde discreto junto al label de Día y Hora cuando están bien ===== */
+.field-row--when .field > label { display: inline-flex; align-items: center; gap: .35rem; }
+.field-row--when .field > label::after {
+  content: ""; width: 15px; height: 15px; flex: none; background: #2f8a52;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0; transform: scale(.6); transition: opacity 180ms ease, transform 220ms var(--ease-out);
+}
+.field-row--when .field.is-ok > label::after { opacity: 1; transform: none; }
+.field-row--when .field.has-error > label::after { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .field-row--when .field > label::after { transition: none; } }
