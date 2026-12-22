@@ -45,7 +45,6 @@
       'order.name': 'Su nombre', 'order.nameErr': 'Escriba su nombre para saber a quién atender.',
       'order.people': 'Personas', 'order.when': 'Día y hora', 'order.whenPh': 'Ej.: sábado, 4 p.m.',
       'order.note': 'Nota (opcional)', 'order.peopleErr': 'Indique cuántas personas.', 'order.whenErr': 'Indique el día y la hora.', 'order.noteErr': 'Escriba una nota (por ejemplo, «ninguna»).', 'order.notePh': 'Ej.: leche deslactosada, sin azúcar…',
-      'order.preview': 'Así se verá su mensaje',
       'order.send': 'Enviar por WhatsApp',
       'order.less': 'Quitar uno', 'order.more': 'Agregar uno',
       'visit.title': 'Dirección',
@@ -105,7 +104,6 @@
       'order.name': 'Your name', 'order.nameErr': 'Please enter your name so we know who to look after.',
       'order.people': 'People', 'order.when': 'Day and time', 'order.whenPh': 'e.g. Saturday, 4 p.m.',
       'order.note': 'Note (optional)', 'order.peopleErr': 'Tell us how many people.', 'order.whenErr': 'Tell us the day and time.', 'order.noteErr': 'Write a note (for example, “none”).', 'order.notePh': 'e.g. lactose-free milk, no sugar…',
-      'order.preview': 'Your message will look like this',
       'order.send': 'Send on WhatsApp',
       'order.less': 'Remove one', 'order.more': 'Add one',
       'visit.title': 'Address',
@@ -375,6 +373,8 @@
   });
 
   var form = document.getElementById('orderForm'), preview = document.getElementById('msgPreview');
+  // El mensaje de WhatsApp siempre va en español: lo leen los trabajadores del café
+  function es(k) { return T.es[k]; }
   function buildMessage() {
     var fd = new FormData(form);
     var name = (fd.get('name') || '').toString().trim();
@@ -382,24 +382,24 @@
     var when = (fd.get('when') || '').toString().trim();
     var note = (fd.get('note') || '').toString().trim();
     var lines = [];
-    lines.push(name ? fmt(t('msg.hello'), { n: name }) : t('msg.helloAnon'));
-    lines.push(t('msg.intro'));
+    lines.push(name ? fmt(es('msg.hello'), { n: name }) : es('msg.helloAnon'));
+    lines.push(es('msg.intro'));
     var list = cartEntries();
     if (list.length) {
       var total = 0;
-      lines.push('', t('msg.order'));
-      list.forEach(function (x) { total += x.it.price * x.q; lines.push('• ' + x.q + ' × ' + x.it[lang][0] + ' (' + money(x.it.price * x.q) + ')'); });
-      lines.push(fmt(t('msg.total'), { t: money(total) }));
+      lines.push('', es('msg.order'));
+      list.forEach(function (x) { total += x.it.price * x.q; lines.push('• ' + x.q + ' × ' + x.it.es[0] + ' (' + money(x.it.price * x.q) + ')'); });
+      lines.push(fmt(es('msg.total'), { t: money(total) }));
     }
     var extra = [];
-    if (people) extra.push(fmt(t('msg.people'), { p: people }));
-    if (when) extra.push(fmt(t('msg.when'), { w: when }));
-    if (note) extra.push(fmt(t('msg.note'), { x: note }));
+    if (people) extra.push(fmt(es('msg.people'), { p: people }));
+    if (when) extra.push(fmt(es('msg.when'), { w: when }));
+    if (note) extra.push(fmt(es('msg.note'), { x: note }));
     if (extra.length) lines.push(''), lines.push.apply(lines, extra);
-    lines.push('', t('msg.thanks'));
+    lines.push('', es('msg.thanks'));
     return lines.join('\n');
   }
-  function updatePreview() { preview.textContent = buildMessage(); }
+  function updatePreview() { if (preview) preview.textContent = buildMessage(); }
   var REQUIRED = ['fName', 'fPeople', 'fWhen'];
   function isValid(el) {
     var v = el.value.trim();
@@ -430,7 +430,7 @@
   });
 
   var fab = document.getElementById('waFab');
-  function updateFab() { fab.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t('msg.fab')); var fw = document.getElementById('footWa'); if (fw) fw.href = fab.href; }
+  function updateFab() { fab.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(T.es['msg.fab']); var fw = document.getElementById('footWa'); if (fw) fw.href = fab.href; }
 
   /* ------------------------------------------------------------------
      Horario (hora de El Salvador, UTC−6)
