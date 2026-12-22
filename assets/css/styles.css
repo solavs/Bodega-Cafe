@@ -1103,13 +1103,9 @@ main > section, .hero { overflow-x: clip; }
   .exp__lead { max-width: 62ch; }
   .gal__caption { text-align: center; }
 
-  /* Opiniones: título en una línea con la calificación a la par */
-  .reviews__inner {
-    grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 3rem;
-  }
-  .reviews__title { max-width: none; text-align: left; font-size: clamp(2.6rem, 3.6vw, 3.4rem); }
-  .score { margin-top: 0; }
-  .quotes { grid-column: 1 / -1; }
+  /* Opiniones: como en teléfono, título centrado y la calificación debajo */
+  .reviews__title { max-width: none; }
+  .score { margin-top: 1.4rem; }
 
   /* Una sola opinión grande, con flechas a los lados */
   .quotes {
