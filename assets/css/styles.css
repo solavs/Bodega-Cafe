@@ -1426,3 +1426,69 @@ main > section, .hero { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .choice__panel, .choice::backdrop { transition-duration: 1ms !important; }
 }
+
+/* ===== v35 · Pedido: día con calendario y hora según el día ===== */
+.field--people { max-width: 10rem; }
+.field-row--when { position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.pick {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  width: 100%; min-height: 50px; padding: .75rem .9rem; border-radius: 14px;
+  border: 1.5px solid rgba(34, 38, 21, .22); background: #fff; color: var(--olive);
+  font: inherit; font-size: 1rem; text-align: left; cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.pick__txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick.is-empty .pick__txt { color: var(--muted); }
+.pick svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--coffee); stroke-width: 1.8; stroke-linecap: round; }
+.pick:focus-visible, .pick[aria-expanded="true"] { outline: none; border-color: var(--olive); box-shadow: 0 0 0 3px rgba(115, 76, 47, .22); }
+.pick--select {
+  -webkit-appearance: none; appearance: none; display: block; padding-right: 2.4rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23734C2F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .8rem center; background-size: 18px;
+}
+.pick--select:disabled { color: var(--muted); background-color: #f6efe9; cursor: not-allowed; opacity: 1; }
+.field.has-error .pick { border-color: #8a2c14; }
+
+.cal {
+  position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% - 1.2rem);
+  max-width: 22rem; padding: .9rem .9rem .75rem; border-radius: 20px;
+  background: #fff; border: 1px solid var(--line);
+  box-shadow: 0 24px 48px -24px rgba(34, 38, 21, .45), 0 2px 8px rgba(34, 38, 21, .08);
+  transform-origin: top left; animation: calIn 200ms var(--ease-out);
+}
+@keyframes calIn { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+.cal[hidden] { display: none; }
+.cal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .4rem; }
+.cal__month { margin: 0; font-weight: 700; font-size: 1rem; }
+.cal__nav { width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--olive); cursor: pointer; }
+.cal__nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cal__nav:disabled { opacity: .25; cursor: default; }
+.cal__week, .cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.cal__week span { font-size: .75rem; font-weight: 700; color: var(--muted); padding: .25rem 0; }
+.cal__day {
+  aspect-ratio: 1; min-height: 38px; border: 0; border-radius: 12px; background: transparent;
+  font: inherit; font-size: .95rem; font-weight: 600; color: var(--olive); cursor: pointer;
+  font-variant-numeric: tabular-nums; transition: background-color 140ms ease;
+}
+.cal__day:disabled { color: rgba(34, 38, 21, .25); font-weight: 400; cursor: not-allowed; text-decoration: line-through; text-decoration-color: rgba(34, 38, 21, .2); }
+.cal__day.is-today:not(.is-picked) { box-shadow: inset 0 0 0 1.5px var(--caramel); }
+.cal__day.is-picked { background: var(--olive); color: var(--cream); }
+.cal__day:focus-visible { outline: 2px solid var(--coffee); outline-offset: 1px; }
+.cal__note { margin: .5rem 0 0; font-size: .78rem; color: var(--muted); text-align: center; }
+@media (hover: hover) and (pointer: fine) {
+  .cal__day:not(:disabled):not(.is-picked):hover { background: rgba(201, 147, 90, .18); }
+  .cal__nav:not(:disabled):hover { background: rgba(34, 38, 21, .07); }
+}
+@media (prefers-reduced-motion: reduce) { .cal { animation: none; } }
+
+/* ===== v36 · Modal de WhatsApp en teléfono: misma animación suave que el menú lateral (desktop sin cambios) ===== */
+@media (max-width: 639.98px) {
+  .choice::backdrop { background: rgba(16, 18, 10, .45); transition: opacity 260ms ease, overlay 300ms allow-discrete, display 300ms allow-discrete; }
+  .choice__panel { transform: translateY(100%); transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1); }
+  .choice[open] .choice__panel { transform: none; }
+  @starting-style { .choice[open] .choice__panel { transform: translateY(100%); } }
+  .choice.is-closing .choice__panel { transform: translateY(100%); transition-duration: 220ms; }
+}
+
+/* ===== v37 · El calendario se abre dentro del formulario (el ticket recorta lo que sobresale) ===== */
+.cal { position: static; grid-column: 1 / -1; max-width: 24rem; width: 100%; justify-self: start; margin-top: .1rem; box-shadow: 0 14px 30px -22px rgba(34, 38, 21, .45); }

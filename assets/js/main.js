@@ -43,8 +43,9 @@
       'order.empty': 'Aún no ha agregado productos. Puede hacerlo desde el menú.',
       'order.total': 'Total aproximado',
       'order.name': 'Su nombre', 'order.nameErr': 'Escriba su nombre para saber a quién atender.',
-      'order.people': 'Personas', 'order.when': 'Día y hora', 'order.whenPh': 'Ej.: sábado, 4 p.m.',
-      'order.note': 'Nota (opcional)', 'order.peopleErr': 'Indique cuántas personas.', 'order.whenErr': 'Indique el día y la hora.', 'order.noteErr': 'Escriba una nota (por ejemplo, «ninguna»).', 'order.notePh': 'Ej.: leche deslactosada, sin azúcar…',
+      'order.people': 'Personas', 'order.day': 'Día', 'order.dayPh': 'Elija el día', 'order.dayErr': 'Elija el día.', 'order.time': 'Hora', 'order.timeFirst': 'Elija la hora', 'order.timePick': 'Elija la hora', 'order.timeErr': 'Elija la hora.',
+      'cal.prev': 'Mes anterior', 'cal.next': 'Mes siguiente', 'cal.note': 'Los días en gris no hay atención.', 'cal.closed': 'sin atención',
+      'order.note': 'Nota (opcional)', 'order.peopleErr': 'Indique cuántas personas.', 'order.noteErr': 'Escriba una nota (por ejemplo, «ninguna»).', 'order.notePh': 'Ej.: leche deslactosada, sin azúcar…',
       'order.send': 'Enviar por WhatsApp',
       'order.less': 'Quitar uno', 'order.more': 'Agregar uno',
       'visit.title': 'Dirección',
@@ -106,8 +107,9 @@
       'order.empty': 'You haven’t added anything yet. You can do it from the menu.',
       'order.total': 'Approximate total',
       'order.name': 'Your name', 'order.nameErr': 'Please enter your name so we know who to look after.',
-      'order.people': 'People', 'order.when': 'Day and time', 'order.whenPh': 'e.g. Saturday, 4 p.m.',
-      'order.note': 'Note (optional)', 'order.peopleErr': 'Tell us how many people.', 'order.whenErr': 'Tell us the day and time.', 'order.noteErr': 'Write a note (for example, “none”).', 'order.notePh': 'e.g. lactose-free milk, no sugar…',
+      'order.people': 'People', 'order.day': 'Day', 'order.dayPh': 'Choose a day', 'order.dayErr': 'Choose a day.', 'order.time': 'Time', 'order.timeFirst': 'Choose a time', 'order.timePick': 'Choose a time', 'order.timeErr': 'Choose a time.',
+      'cal.prev': 'Previous month', 'cal.next': 'Next month', 'cal.note': 'Greyed-out days are closed.', 'cal.closed': 'closed',
+      'order.note': 'Note (optional)', 'order.peopleErr': 'Tell us how many people.', 'order.noteErr': 'Write a note (for example, “none”).', 'order.notePh': 'e.g. lactose-free milk, no sugar…',
       'order.send': 'Send on WhatsApp',
       'order.less': 'Remove one', 'order.more': 'Add one',
       'visit.title': 'Address',
@@ -387,7 +389,7 @@
     var fd = new FormData(form);
     var name = (fd.get('name') || '').toString().trim();
     var people = (fd.get('people') || '').toString().trim();
-    var when = (fd.get('when') || '').toString().trim();
+    var when = whenText();
     var note = (fd.get('note') || '').toString().trim();
     var lines = [];
     lines.push(name ? fmt(es('msg.hello'), { n: name }) : es('msg.helloAnon'));
@@ -408,8 +410,9 @@
     return lines.join('\n');
   }
   function updatePreview() { if (preview) preview.textContent = buildMessage(); }
-  var REQUIRED = ['fName', 'fPeople', 'fWhen'];
+  var REQUIRED = ['fName', 'fPeople', 'fDay', 'fTime'];
   function isValid(el) {
+    if (el.id === 'fDay') return !!pickedDay;
     var v = el.value.trim();
     if (el.type === 'number') return v !== '' && Number(v) >= 1 && Number(v) <= 30;
     return v.length > 0;
@@ -452,7 +455,7 @@
     choice.classList.add('is-closing');
     var done = false, fin = function () { if (done) return; done = true; choice.classList.remove('is-closing'); choice.close(); if (after) after(); };
     choice.querySelector('.choice__panel').addEventListener('transitionend', fin, { once: true });
-    setTimeout(fin, 240);
+    setTimeout(fin, 260);
   }
   if (choice && choice.showModal) {
     fab.addEventListener('click', function (e) {
@@ -519,6 +522,114 @@
   }
 
   /* ------------------------------------------------------------------
+     Día y hora del pedido: calendario con los días sin atención bloqueados
+     y horas (cada 30 min) según el horario del día elegido.
+  ------------------------------------------------------------------ */
+  var MONTHS = {
+    es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+  };
+  var WEEK = { es: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], en: ['M', 'T', 'W', 'T', 'F', 'S', 'S'] };
+  var BOOK_DAYS = 30, LEAD_MIN = 30, STEP_MIN = 30;
+  var dayBtn = document.getElementById('fDay'), dayTxt = document.getElementById('fDayTxt');
+  var timeSel = document.getElementById('fTime'), cal = document.getElementById('cal');
+  var calGrid = document.getElementById('calGrid'), calMonth = document.getElementById('calMonth');
+  var pickedDay = null, calView = null;
+  function svToday() {
+    try {
+      var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/El_Salvador', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+      var g = function (k) { return Number(p.find(function (x) { return x.type === k; }).value); };
+      return Date.UTC(g('year'), g('month') - 1, g('day'));
+    } catch (e) { var d = new Date(Date.now() - 6 * 3600000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
+  }
+  var DAY_MS = 86400000;
+  function slotsFor(ts) {
+    var r = HOURS[new Date(ts).getUTCDay()], out = [];
+    if (!r) return out;
+    var from = r[0] * 60, to = r[1] * 60 - STEP_MIN;
+    if (ts === svToday()) { var n = svNow(); from = Math.max(from, Math.ceil((n.H * 60 + n.M + LEAD_MIN) / STEP_MIN) * STEP_MIN); }
+    for (var m = from; m <= to; m += STEP_MIN) out.push(m);
+    return out;
+  }
+  function dayOpen(ts) { var t0 = svToday(); return ts >= t0 && ts <= t0 + BOOK_DAYS * DAY_MS && slotsFor(ts).length > 0; }
+  function dayLabel(ts, lg) {
+    var d = new Date(ts);
+    return lg === 'es'
+      ? DAYS.es[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de ' + MONTHS.es[d.getUTCMonth()]
+      : DAYS.en[d.getUTCDay()] + ', ' + MONTHS.en[d.getUTCMonth()] + ' ' + d.getUTCDate();
+  }
+  function minLabel(m) { return clock(Math.floor(m / 60), m % 60); }
+  function whenText() {
+    if (!pickedDay) return '';
+    return dayLabel(pickedDay, 'es') + (timeSel.value !== '' ? ', ' + minLabel(Number(timeSel.value)) : '');
+  }
+  function renderTimes() {
+    var keep = timeSel.value, html;
+    if (!pickedDay) {
+      timeSel.disabled = true;
+      html = '<option value="">' + esc(t('order.timeFirst')) + '</option>';
+    } else {
+      timeSel.disabled = false;
+      html = '<option value="">' + esc(t('order.timePick')) + '</option>' + slotsFor(pickedDay).map(function (m) {
+        return '<option value="' + m + '"' + (String(m) === keep ? ' selected' : '') + '>' + minLabel(m) + '</option>';
+      }).join('');
+    }
+    timeSel.innerHTML = html;
+  }
+  function renderCal() {
+    var t0 = svToday(), first = new Date(calView), y = first.getUTCFullYear(), mo = first.getUTCMonth();
+    calMonth.textContent = (lang === 'es' ? MONTHS.es[mo].charAt(0).toUpperCase() + MONTHS.es[mo].slice(1) : MONTHS.en[mo]) + ' ' + y;
+    document.getElementById('calWeek').innerHTML = WEEK[lang].map(function (w) { return '<span>' + w + '</span>'; }).join('');
+    var lead = (first.getUTCDay() + 6) % 7, days = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate(), html = '';
+    for (var i = 0; i < lead; i++) html += '<span></span>';
+    for (var d = 1; d <= days; d++) {
+      var ts = Date.UTC(y, mo, d), ok = dayOpen(ts), cls = 'cal__day' + (ts === t0 ? ' is-today' : '') + (ts === pickedDay ? ' is-picked' : '');
+      html += '<button type="button" class="' + cls + '" data-ts="' + ts + '"' + (ok ? '' : ' disabled') +
+        ' aria-label="' + esc(dayLabel(ts, lang) + (ok ? '' : ' (' + t('cal.closed') + ')')) + '"' + (ts === pickedDay ? ' aria-pressed="true"' : '') + '>' + d + '</button>';
+    }
+    calGrid.innerHTML = html;
+    var minMonth = Date.UTC(new Date(t0).getUTCFullYear(), new Date(t0).getUTCMonth(), 1);
+    var maxD = new Date(t0 + BOOK_DAYS * DAY_MS), maxMonth = Date.UTC(maxD.getUTCFullYear(), maxD.getUTCMonth(), 1);
+    document.getElementById('calPrev').disabled = calView <= minMonth;
+    document.getElementById('calNext').disabled = calView >= maxMonth;
+  }
+  function renderWhen() {
+    if (pickedDay && !dayOpen(pickedDay)) pickedDay = null;
+    dayTxt.textContent = pickedDay ? dayLabel(pickedDay, lang) : t('order.dayPh');
+    dayBtn.classList.toggle('is-empty', !pickedDay);
+    renderTimes();
+    if (!cal.hidden) renderCal();
+  }
+  function openCal() {
+    var base = pickedDay || svToday(), b = new Date(base);
+    calView = Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), 1);
+    renderCal(); cal.hidden = false; dayBtn.setAttribute('aria-expanded', 'true');
+    var f = calGrid.querySelector('.is-picked') || calGrid.querySelector('.cal__day:not([disabled])');
+    if (f) f.focus();
+  }
+  function closeCal(refocus) { if (cal.hidden) return; cal.hidden = true; dayBtn.setAttribute('aria-expanded', 'false'); if (refocus) dayBtn.focus(); }
+  dayBtn.addEventListener('click', function () { cal.hidden ? openCal() : closeCal(); });
+  document.getElementById('calPrev').addEventListener('click', function () { var v = new Date(calView); calView = Date.UTC(v.getUTCFullYear(), v.getUTCMonth() - 1, 1); renderCal(); });
+  document.getElementById('calNext').addEventListener('click', function () { var v = new Date(calView); calView = Date.UTC(v.getUTCFullYear(), v.getUTCMonth() + 1, 1); renderCal(); });
+  calGrid.addEventListener('click', function (e) {
+    var b = e.target.closest('.cal__day'); if (!b || b.disabled) return;
+    var ts = Number(b.getAttribute('data-ts')), changed = ts !== pickedDay;
+    pickedDay = ts; if (changed) timeSel.value = '';
+    renderWhen(); closeCal(false);
+    if (dayBtn.closest('.field').classList.contains('has-error')) setError(dayBtn, false);
+    timeSel.focus(); updatePreview();
+  });
+  calGrid.addEventListener('keydown', function (e) {
+    var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!step) return;
+    e.preventDefault();
+    var all = [].slice.call(calGrid.querySelectorAll('.cal__day')), i = all.indexOf(document.activeElement);
+    for (var k = i + step; k >= 0 && k < all.length; k += step) { if (!all[k].disabled) { all[k].focus(); return; } }
+  });
+  cal.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); closeCal(true); } });
+  document.addEventListener('click', function (e) { if (!cal.hidden && !cal.contains(e.target) && !dayBtn.contains(e.target)) closeCal(false); });
+  timeSel.addEventListener('change', function () { if (timeSel.closest('.field').classList.contains('has-error') && timeSel.value) setError(timeSel, false); updatePreview(); });
+
+  /* ------------------------------------------------------------------
      Idioma
   ------------------------------------------------------------------ */
   function applyLang(animate) {
@@ -528,7 +639,7 @@
     nodes.forEach(function (n) { n.textContent = t(n.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-ph]').forEach(function (n) { n.placeholder = t(n.getAttribute('data-i18n-ph')); });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (n) { n.setAttribute('aria-label', t(n.getAttribute('data-i18n-aria'))); });
-    [renderMenu, renderCart, renderHours, updateFab].forEach(function (fn) { try { fn(); } catch (err) { if (window.console) console.error(err); } });
+    [renderMenu, renderCart, renderHours, renderWhen, updateFab].forEach(function (fn) { try { fn(); } catch (err) { if (window.console) console.error(err); } });
     if (typeof renderQuotes === 'function') renderQuotes();
     document.querySelectorAll('.gal__btn').forEach(function (b, i, all) { b.setAttribute('aria-label', fmt(t('lb.photo'), { n: i + 1, t: all.length })); });
     if (typeof updateFades === 'function') updateFades();

@@ -28,9 +28,9 @@
 
 <link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261222c">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261222d">
 <script>document.documentElement.classList.add('js');try{var l=localStorage.getItem('bc-lang');if(l==='en')document.documentElement.lang='en'}catch(e){}</script>
-<script src="assets/js/main.js?v=20261222c" defer></script>
+<script src="assets/js/main.js?v=20261222d" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -175,16 +175,35 @@
         <input id="fName" name="name" type="text" autocomplete="given-name" enterkeyhint="next" maxlength="60" required>
         <p class="field__err" id="fNameErr" data-i18n="order.nameErr">Escriba su nombre para saber a quién atender.</p>
       </div>
-      <div class="field-row">
+      <div class="field field--people">
+        <label for="fPeople" data-i18n="order.people">Personas</label>
+        <input id="fPeople" name="people" type="number" inputmode="numeric" min="1" max="30" value="2" required>
+        <p class="field__err" id="fPeopleErr" data-i18n="order.peopleErr">Indique cuántas personas.</p>
+      </div>
+      <div class="field-row field-row--when">
         <div class="field">
-          <label for="fPeople" data-i18n="order.people">Personas</label>
-          <input id="fPeople" name="people" type="number" inputmode="numeric" min="1" max="30" value="2" required>
-          <p class="field__err" id="fPeopleErr" data-i18n="order.peopleErr">Indique cuántas personas.</p>
+          <label id="fDayLbl" for="fDay" data-i18n="order.day">Día</label>
+          <button class="pick" type="button" id="fDay" aria-haspopup="dialog" aria-expanded="false" aria-controls="cal">
+            <span class="pick__txt" id="fDayTxt" data-i18n="order.dayPh">Elija el día</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          </button>
+          <p class="field__err" id="fDayErr" data-i18n="order.dayErr">Elija el día.</p>
         </div>
         <div class="field">
-          <label for="fWhen" data-i18n="order.when">Día y hora</label>
-          <input id="fWhen" name="when" type="text" maxlength="40" data-i18n-ph="order.whenPh" placeholder="Ej.: sábado, 4 p.m." required>
-          <p class="field__err" id="fWhenErr" data-i18n="order.whenErr">Indique el día y la hora.</p>
+          <label for="fTime" data-i18n="order.time">Hora</label>
+          <select class="pick pick--select" id="fTime" name="time" required disabled>
+            <option value="" data-i18n="order.timeFirst">Elija la hora</option>
+          </select>
+          <p class="field__err" id="fTimeErr" data-i18n="order.timeErr">Elija la hora.</p>
+        </div>
+        <div class="cal" id="cal" role="dialog" aria-modal="false" aria-labelledby="calMonth" hidden>
+          <div class="cal__head">
+            <button class="cal__nav" type="button" id="calPrev" aria-label="Mes anterior" data-i18n-aria="cal.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <p class="cal__month" id="calMonth" aria-live="polite"></p>
+            <button class="cal__nav" type="button" id="calNext" aria-label="Mes siguiente" data-i18n-aria="cal.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="cal__week" id="calWeek" aria-hidden="true"></div>
+          <div class="cal__grid" id="calGrid"></div>
+          <p class="cal__note" data-i18n="cal.note">Los días en gris no hay atención.</p>
         </div>
       </div>
       <div class="field">
