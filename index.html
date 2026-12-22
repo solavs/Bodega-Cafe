@@ -28,9 +28,9 @@
 
 <link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261222d">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261222f">
 <script>document.documentElement.classList.add('js');try{var l=localStorage.getItem('bc-lang');if(l==='en')document.documentElement.lang='en'}catch(e){}</script>
-<script src="assets/js/main.js?v=20261222d" defer></script>
+<script src="assets/js/main.js?v=20261222f" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -183,6 +183,7 @@
       <div class="field-row field-row--when">
         <div class="field">
           <label id="fDayLbl" for="fDay" data-i18n="order.day">Día</label>
+          <p class="field__hint" data-i18n="order.dayHint">Lunes a sábado</p>
           <button class="pick" type="button" id="fDay" aria-haspopup="dialog" aria-expanded="false" aria-controls="cal">
             <span class="pick__txt" id="fDayTxt" data-i18n="order.dayPh">Elija el día</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
           </button>
@@ -190,10 +191,9 @@
         </div>
         <div class="field">
           <label for="fTime" data-i18n="order.time">Hora</label>
-          <select class="pick pick--select" id="fTime" name="time" required disabled>
-            <option value="" data-i18n="order.timeFirst">Elija la hora</option>
-          </select>
-          <p class="field__err" id="fTimeErr" data-i18n="order.timeErr">Elija la hora.</p>
+          <p class="field__hint" id="fTimeHint"></p>
+          <input class="pick pick--time" id="fTime" name="time" type="time" step="60" required disabled>
+          <p class="field__err" id="fTimeErr" role="alert"></p>
         </div>
         <div class="cal" id="cal" role="dialog" aria-modal="false" aria-labelledby="calMonth" hidden>
           <div class="cal__head">

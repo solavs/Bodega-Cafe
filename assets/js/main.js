@@ -43,7 +43,7 @@
       'order.empty': 'Aún no ha agregado productos. Puede hacerlo desde el menú.',
       'order.total': 'Total aproximado',
       'order.name': 'Su nombre', 'order.nameErr': 'Escriba su nombre para saber a quién atender.',
-      'order.people': 'Personas', 'order.day': 'Día', 'order.dayPh': 'Elija el día', 'order.dayErr': 'Elija el día.', 'order.time': 'Hora', 'order.timeFirst': 'Elija la hora', 'order.timePick': 'Elija la hora', 'order.timeErr': 'Elija la hora.',
+      'order.people': 'Personas', 'order.day': 'Día', 'order.dayHint': 'Lunes a sábado', 'order.dayPh': 'Elija el día', 'order.dayErr': 'Elija el día.', 'order.time': 'Hora', 'order.timeFirst': 'Primero elija el día', 'order.timeHint': '{a} – {b}', 'order.timeErr': 'Escriba la hora.', 'order.timeRange': 'Fuera del horario: cámbiela a una hora de {a} a {b}',
       'cal.prev': 'Mes anterior', 'cal.next': 'Mes siguiente', 'cal.note': 'Los días en gris no hay atención.', 'cal.closed': 'sin atención',
       'order.note': 'Nota (opcional)', 'order.peopleErr': 'Indique cuántas personas.', 'order.noteErr': 'Escriba una nota (por ejemplo, «ninguna»).', 'order.notePh': 'Ej.: leche deslactosada, sin azúcar…',
       'order.send': 'Enviar por WhatsApp',
@@ -107,7 +107,7 @@
       'order.empty': 'You haven’t added anything yet. You can do it from the menu.',
       'order.total': 'Approximate total',
       'order.name': 'Your name', 'order.nameErr': 'Please enter your name so we know who to look after.',
-      'order.people': 'People', 'order.day': 'Day', 'order.dayPh': 'Choose a day', 'order.dayErr': 'Choose a day.', 'order.time': 'Time', 'order.timeFirst': 'Choose a time', 'order.timePick': 'Choose a time', 'order.timeErr': 'Choose a time.',
+      'order.people': 'People', 'order.day': 'Day', 'order.dayHint': 'Monday to Saturday', 'order.dayPh': 'Choose a day', 'order.dayErr': 'Choose a day.', 'order.time': 'Time', 'order.timeFirst': 'Choose a day first', 'order.timeHint': '{a} – {b}', 'order.timeErr': 'Type the time.', 'order.timeRange': 'Outside our hours: change it to a time from {a} to {b}',
       'cal.prev': 'Previous month', 'cal.next': 'Next month', 'cal.note': 'Greyed-out days are closed.', 'cal.closed': 'closed',
       'order.note': 'Note (optional)', 'order.peopleErr': 'Tell us how many people.', 'order.noteErr': 'Write a note (for example, “none”).', 'order.notePh': 'e.g. lactose-free milk, no sugar…',
       'order.send': 'Send on WhatsApp',
@@ -413,6 +413,7 @@
   var REQUIRED = ['fName', 'fPeople', 'fDay', 'fTime'];
   function isValid(el) {
     if (el.id === 'fDay') return !!pickedDay;
+    if (el.id === 'fTime') { timeMsg(); return timeOk(); }
     var v = el.value.trim();
     if (el.type === 'number') return v !== '' && Number(v) >= 1 && Number(v) <= 30;
     return v.length > 0;
@@ -559,22 +560,38 @@
       : DAYS.en[d.getUTCDay()] + ', ' + MONTHS.en[d.getUTCMonth()] + ' ' + d.getUTCDate();
   }
   function minLabel(m) { return clock(Math.floor(m / 60), m % 60); }
+  function dayShort(ts, lg) {
+    var d = new Date(ts), dd = d.getUTCDate(), mm = d.getUTCMonth() + 1, p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return lg === 'es' ? DAYS.es[d.getUTCDay()] + ' ' + p(dd) + '/' + p(mm) : DAYS.en[d.getUTCDay()] + ' ' + p(mm) + '/' + p(dd);
+  }
+  /* Límite de hora del día elegido, en minutos: de la apertura (o ahora + 30 min si es hoy) a 30 min antes del cierre */
+  function timeLimit() {
+    var s = pickedDay ? slotsFor(pickedDay) : [];
+    if (!s.length) return null;
+    var r = HOURS[new Date(pickedDay).getUTCDay()], from = r[0] * 60;
+    if (pickedDay === svToday()) { var n = svNow(); from = Math.max(from, Math.ceil((n.H * 60 + n.M + LEAD_MIN) / 5) * 5); }
+    return [from, r[1] * 60 - STEP_MIN];
+  }
+  function shortLabel(m) { var H = Math.floor(m / 60), M = m % 60; return (H % 12 || 12) + (M ? ':' + (M < 10 ? '0' : '') + M : '') + ' ' + (H >= 12 ? 'p.m.' : 'a.m.'); }
+  function toHHMM(m) { var p = function (n) { return (n < 10 ? '0' : '') + n; }; return p(Math.floor(m / 60)) + ':' + p(m % 60); }
+  function timeMin() { var v = timeSel.value; if (!/^\d{2}:\d{2}/.test(v)) return null; return Number(v.slice(0, 2)) * 60 + Number(v.slice(3, 5)); }
+  function timeOk() { var m = timeMin(), L = timeLimit(); return m != null && !!L && m >= L[0] && m <= L[1]; }
+  function timeMsg() {
+    var L = timeLimit();
+    document.getElementById('fTimeErr').textContent = timeMin() == null || !L ? t('order.timeErr') : fmt(t('order.timeRange'), { a: minLabel(L[0]), b: minLabel(L[1]) });
+  }
   function whenText() {
     if (!pickedDay) return '';
-    return dayLabel(pickedDay, 'es') + (timeSel.value !== '' ? ', ' + minLabel(Number(timeSel.value)) : '');
+    return dayLabel(pickedDay, 'es') + (timeOk() ? ', ' + minLabel(timeMin()) : '');
   }
   function renderTimes() {
-    var keep = timeSel.value, html;
-    if (!pickedDay) {
-      timeSel.disabled = true;
-      html = '<option value="">' + esc(t('order.timeFirst')) + '</option>';
-    } else {
-      timeSel.disabled = false;
-      html = '<option value="">' + esc(t('order.timePick')) + '</option>' + slotsFor(pickedDay).map(function (m) {
-        return '<option value="' + m + '"' + (String(m) === keep ? ' selected' : '') + '>' + minLabel(m) + '</option>';
-      }).join('');
-    }
-    timeSel.innerHTML = html;
+    var L = timeLimit(), hint = document.getElementById('fTimeHint');
+    timeSel.disabled = !L;
+    if (L) { timeSel.min = toHHMM(L[0]); timeSel.max = toHHMM(L[1]); hint.textContent = fmt(t('order.timeHint'), { a: shortLabel(L[0]), b: shortLabel(L[1]) }); }
+    else { timeSel.removeAttribute('min'); timeSel.removeAttribute('max'); hint.textContent = t('order.timeFirst'); }
+    hint.classList.toggle('is-off', !L);
+    timeMsg();
+    if (timeSel.value && timeSel.closest('.field').classList.contains('has-error')) setError(timeSel, !timeOk());
   }
   function renderCal() {
     var t0 = svToday(), first = new Date(calView), y = first.getUTCFullYear(), mo = first.getUTCMonth();
@@ -595,7 +612,7 @@
   }
   function renderWhen() {
     if (pickedDay && !dayOpen(pickedDay)) pickedDay = null;
-    dayTxt.textContent = pickedDay ? dayLabel(pickedDay, lang) : t('order.dayPh');
+    dayTxt.textContent = pickedDay ? dayShort(pickedDay, lang) : t('order.dayPh');
     dayBtn.classList.toggle('is-empty', !pickedDay);
     renderTimes();
     if (!cal.hidden) renderCal();
@@ -614,7 +631,7 @@
   calGrid.addEventListener('click', function (e) {
     var b = e.target.closest('.cal__day'); if (!b || b.disabled) return;
     var ts = Number(b.getAttribute('data-ts')), changed = ts !== pickedDay;
-    pickedDay = ts; if (changed) timeSel.value = '';
+    pickedDay = ts;
     renderWhen(); closeCal(false);
     if (dayBtn.closest('.field').classList.contains('has-error')) setError(dayBtn, false);
     timeSel.focus(); updatePreview();
@@ -627,7 +644,16 @@
   });
   cal.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); closeCal(true); } });
   document.addEventListener('click', function (e) { if (!cal.hidden && !cal.contains(e.target) && !dayBtn.contains(e.target)) closeCal(false); });
-  timeSel.addEventListener('change', function () { if (timeSel.closest('.field').classList.contains('has-error') && timeSel.value) setError(timeSel, false); updatePreview(); });
+  /* La hora se escribe; si queda fuera del límite se avisa en el momento y no deja enviar hasta corregirla */
+  function checkTime(strict) {
+    timeMsg();
+    var bad = timeSel.value ? !timeOk() : (strict ? true : false);
+    if (bad || timeSel.closest('.field').classList.contains('has-error')) setError(timeSel, bad);
+    updatePreview();
+  }
+  timeSel.addEventListener('input', function () { if (timeMin() != null) checkTime(false); });
+  timeSel.addEventListener('change', function () { checkTime(false); });
+  timeSel.addEventListener('blur', function () { if (timeSel.value) checkTime(false); });
 
   /* ------------------------------------------------------------------
      Idioma

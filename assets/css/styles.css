@@ -1492,3 +1492,12 @@ main > section, .hero { overflow-x: clip; }
 
 /* ===== v37 · El calendario se abre dentro del formulario (el ticket recorta lo que sobresale) ===== */
 .cal { position: static; grid-column: 1 / -1; max-width: 24rem; width: 100%; justify-self: start; margin-top: .1rem; box-shadow: 0 14px 30px -22px rgba(34, 38, 21, .45); }
+
+/* ===== v38 · Hora escrita con su límite arriba ===== */
+.field__hint { margin: -.15rem 0 .05rem; font-size: .8rem; font-weight: 600; color: var(--coffee); }
+.field__hint.is-off { color: var(--muted); font-weight: 500; }
+.pick--time { display: block; cursor: text; font-variant-numeric: tabular-nums; }
+.pick--time:disabled { color: var(--muted); background: #f6efe9; cursor: not-allowed; }
+.pick--time::-webkit-calendar-picker-indicator { opacity: .6; cursor: pointer; }
+.field-row--when { align-items: start; }
+.field__hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
